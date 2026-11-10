@@ -73,10 +73,10 @@ def midterm_needed(full_score: int, homework: float, target: int, bonus: float) 
 
 
 @st.cache_data
-def load_records(_mtime: float) -> pd.DataFrame:
+def load_records(mtime: float) -> pd.DataFrame:
     """读取加分记录，返回 [日期, 学号, 姓名] 长表。
 
-    _mtime 为文件修改时间，文件更新则自动失效缓存。
+    mtime 为文件修改时间，文件更新则自动失效缓存。
     """
     if not DATA_FILE.exists():
         return pd.DataFrame(columns=["日期", "学号", "姓名"])
@@ -93,9 +93,9 @@ def load_records(_mtime: float) -> pd.DataFrame:
 
 
 @st.cache_data
-def load_leaderboard(_mtime: float) -> pd.DataFrame:
+def load_leaderboard(mtime: float) -> pd.DataFrame:
     """按学号聚合回答次数，返回 [排名, 姓名, 学号, 次数]，并列同名次。"""
-    records = load_records(_mtime)
+    records = load_records(mtime)
     if records.empty:
         return pd.DataFrame(columns=["排名", "姓名", "学号", "次数"])
     df = (

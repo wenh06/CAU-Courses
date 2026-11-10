@@ -63,6 +63,9 @@
      可以验证 :math:`f_n(x)` 依测度收敛到 :math:`0` 但不几乎处处 (实际上是, 处处都不) 收敛到 :math:`0`.
 
    - 强收敛但不几乎处处收敛的例子: :eq:`modes-of-convergence-eg-1` 中的函数序列也在 :math:`L^p(E)` 中的强收敛到 :math:`0`.
+     注意它也不一致收敛到 :math:`0` (每个 :math:`f_n` 在其支撑上恒等于 :math:`1`, 故
+     :math:`\sup\limits_{x \in E} \lvert f_n(x) \rvert = 1` 不趋于零), 这为上图中
+     “强收敛不蕴含一致收敛” 提供了反例.
 
    - 依测度收敛但不强收敛的例子: 只要对 :eq:`modes-of-convergence-eg-1` 中的函数序列稍作修改即可:
 
@@ -120,7 +123,10 @@
      .. math::
          \lVert f_n \rVert_2^2 = \int_{0}^{\pi} \sin^2(nx) ~ \mathrm{d} x = \dfrac{\pi}{2},
 
-     因此 :math:`f_n(x)` 不强收敛到 :math:`0`. 此外, :math:`f_n(x)` 也不几乎处处收敛到 :math:`0`.
+     因此 :math:`f_n(x)` 不强收敛到 :math:`0`. 此外, :math:`f_n(x)` 也不几乎处处收敛到 :math:`0`,
+     也不依测度收敛到 :math:`0`: 取 :math:`\varepsilon = \frac{1}{2}`, 直接计算可知对每个
+     :math:`n` 都有 :math:`m E \left( \lvert f_n \rvert \geqslant \frac{1}{2} \right) = \frac{2 \pi}{3}`,
+     恒不趋于零, 这为上图中 “弱收敛不蕴含依测度收敛” 提供了反例 (且这里 :math:`m E < \infty`).
 
 .. _l-inf-non-separable:
 
