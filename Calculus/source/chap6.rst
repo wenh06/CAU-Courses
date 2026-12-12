@@ -54,16 +54,21 @@
    :math:`\Delta x_i = \dfrac{1}{n}`, 因此该和式是 :math:`f(x)` 在 :math:`[0, 1]` 上的一个黎曼和
    (中点矩形和), 其极限为 :math:`\displaystyle \int_0^1 f(x) ~ \mathrm{d}x`.
 
-   其余三项都不是 :math:`\displaystyle \int_0^1 f(x) ~ \mathrm{d}x`: (1) 中小区间宽度为 :math:`\dfrac{1}{2n}` 而
-   取点范围为 :math:`\left[ 0, \dfrac{1}{2} \right]`, 极限是 :math:`\displaystyle \int_0^{\frac{1}{2}} f(x) ~ \mathrm{d}x`;
-   (3) 与 (4) 中, 和式可分别写成
+   其余三项都不是 :math:`\displaystyle \int_0^1 f(x) ~ \mathrm{d}x`. (1) 中取点
+   :math:`\dfrac{2i-1}{2n} = \dfrac{i - \frac{1}{2}}{n}` 恰是 :math:`n` 等分各小区间的中点, 故 (1) 的和式是 (2) 的一半:
+
+   .. math::
+      \sum_{i=1}^{n} f \left( \dfrac{2i - 1}{2n} \right) \dfrac{1}{2n}
+      = \dfrac{1}{2} \sum_{i=1}^{n} f \left( \dfrac{i - \frac{1}{2}}{n} \right) \dfrac{1}{n},
+
+   极限是 :math:`\dfrac{1}{2} \displaystyle \int_0^1 f(x) ~ \mathrm{d}x`; (3) 与 (4) 中, 和式可分别写成
 
    .. math::
       \sum_{i=1}^{2n} f \left( \dfrac{i - 1}{2n} \right) \dfrac{1}{n} = 2 \sum_{i=1}^{2n} f \left( \dfrac{i-1}{2n} \right) \dfrac{1}{2n}, \qquad
-      \sum_{i=1}^{2n} f \left( \dfrac{i}{2n} \right) \dfrac{2}{n} = 2 \sum_{i=1}^{2n} f \left( \dfrac{i}{2n} \right) \dfrac{1}{2n},
+      \sum_{i=1}^{2n} f \left( \dfrac{i}{2n} \right) \dfrac{2}{n} = 4 \sum_{i=1}^{2n} f \left( \dfrac{i}{2n} \right) \dfrac{1}{2n},
 
-   方括号内分别是 :math:`\displaystyle \int_0^1 f(x) ~ \mathrm{d}x` 的左端点与右端点黎曼和, 故两者的极限都是
-   :math:`2 \displaystyle \int_0^1 f(x) ~ \mathrm{d}x`, 而非所求.
+   右端的和式分别是 :math:`\displaystyle \int_0^1 f(x) ~ \mathrm{d}x` 在 :math:`2n` 等分下的左端点与右端点黎曼和,
+   故两者的极限分别是 :math:`2 \displaystyle \int_0^1 f(x) ~ \mathrm{d}x` 与 :math:`4 \displaystyle \int_0^1 f(x) ~ \mathrm{d}x`, 而非所求.
 
 .. _ex-chap6-sec1-ex3:
 
@@ -163,7 +168,7 @@
 
 2. 估计下列定积分的值.
 
-   (1) :math:`\displaystyle \int_1^2 (2x^2 - 1) ~ \mathrm{d}x`; \qquad
+   (1) :math:`\displaystyle \int_0^1 (2x^2 - 1) ~ \mathrm{d}x`; \qquad
    (2) :math:`\displaystyle \int_2^0 e^{-x^2} ~ \mathrm{d}x`;
 
    (3) :math:`\displaystyle \int_{\frac{1}{\sqrt{3}}}^{\sqrt{3}} x^2 \arctan x ~ \mathrm{d}x`; \qquad
@@ -173,10 +178,10 @@
 
    利用估值定理 :math:`m(b-a) \leqslant \displaystyle \int_a^b f(x) ~ \mathrm{d}x \leqslant M(b-a)`:
 
-   (1). :math:`2x^2 - 1` 在 :math:`[1, 2]` 上单调增加, 最小值 :math:`1`, 最大值 :math:`7`, 区间长度为 :math:`1`, 故
+   (1). :math:`2x^2 - 1` 在 :math:`[0, 1]` 上单调增加, 最小值 :math:`f(0) = -1`, 最大值 :math:`f(1) = 1`, 区间长度为 :math:`1`, 故
 
    .. math::
-      1 \leqslant \int_1^2 (2x^2 - 1) ~ \mathrm{d}x \leqslant 7.
+      -1 \leqslant \int_0^1 (2x^2 - 1) ~ \mathrm{d}x \leqslant 1.
 
    (2). :math:`\displaystyle \int_2^0 e^{-x^2} ~ \mathrm{d}x = - \int_0^2 e^{-x^2} ~ \mathrm{d}x`. 而
    :math:`e^{-x^2}` 在 :math:`[0, 2]` 上单调减少, 最大值 :math:`1`, 最小值 :math:`e^{-4}`, 故
@@ -212,6 +217,22 @@
 
 .. proof:solution::
 
+   利用估值定理 :math:`m(b-a) \leqslant \displaystyle \int_a^b f(x) ~ \mathrm{d}x \leqslant M(b-a)`:
+
+   (1). :math:`\dfrac{x}{1 + x^2}` 的导数为 :math:`\dfrac{1 - x^2}{(1 + x^2)^2} \leqslant 0 ~ (x \geqslant 1)`, 故在
+   :math:`[1, 2]` 上单调减少, 最大值 :math:`\dfrac{1}{1 + 1} = \dfrac{1}{2}`, 最小值 :math:`\dfrac{2}{1 + 4} = \dfrac{2}{5}`,
+   区间长度为 :math:`1`, 故
+
+   .. math::
+      \dfrac{2}{5} \leqslant \int_1^2 \dfrac{x}{1 + x^2} ~ \mathrm{d}x \leqslant \dfrac{1}{2}.
+
+   (2). :math:`e^{x^2}` 在 :math:`[0, 1]` 上单调增加, 最小值 :math:`e^0 = 1`, 最大值 :math:`e`, 区间长度为 :math:`1`, 故
+
+   .. math::
+      1 \leqslant \int_0^1 e^{x^2} ~ \mathrm{d}x \leqslant e.
+
+   (3). 关于题面的注记:
+
    .. note::
       题面按印刷原文给出, 但按 :math:`\dfrac{\pi}{3}` 计算时下界不成立:
       :math:`\displaystyle \int_0^{\frac{\pi}{3}} \dfrac{\sin x}{x} ~ \mathrm{d}x \approx 0.985 < 1`.
@@ -233,17 +254,20 @@
 
 .. _ex-chap6-sec2-ex4:
 
-4. 计算定积分 :math:`\displaystyle \int_{-1}^1 \lvert x \rvert ~ \mathrm{sgn}(x + 1) ~ \mathrm{d}x`.
+4. 计算定积分 :math:`\displaystyle \int_{-2}^1 \lvert x \rvert ~ \mathrm{sgn}(x + 1) ~ \mathrm{d}x`.
 
 .. proof:solution::
 
    当 :math:`x \in (-1, 1]` 时, :math:`x + 1 > 0`, 故 :math:`\operatorname{sgn}(x+1) = 1`
-   (仅在 :math:`x = -1` 一点处取值 :math:`0`, 不影响积分值). 于是
+   (仅在 :math:`x = -1` 一点处取值 :math:`0`, 不影响积分值); 当 :math:`x \in [-2, -1)` 时,
+   :math:`x + 1 < 0`, :math:`\operatorname{sgn}(x+1) = -1`, 此时
+   :math:`\lvert x \rvert \operatorname{sgn}(x+1) = -\lvert x \rvert = x` (因 :math:`x < 0`). 于是
 
    .. math::
-      \int_{-1}^1 \lvert x \rvert ~ \operatorname{sgn}(x + 1) ~ \mathrm{d}x
-      = \int_{-1}^1 \lvert x \rvert ~ \mathrm{d}x
-      = 2 \int_0^1 x ~ \mathrm{d}x = 1.
+      \int_{-2}^1 \lvert x \rvert ~ \operatorname{sgn}(x + 1) ~ \mathrm{d}x
+      = \int_{-2}^{-1} x ~ \mathrm{d}x + \int_{-1}^1 \lvert x \rvert ~ \mathrm{d}x
+      = \left[ \dfrac{x^2}{2} \right]_{-2}^{-1} + 2 \int_0^1 x ~ \mathrm{d}x
+      = \left( \dfrac{1}{2} - 2 \right) + 1 = -\dfrac{1}{2}.
 
 .. _ex-chap6-sec2-ex5:
 

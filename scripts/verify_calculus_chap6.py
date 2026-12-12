@@ -13,6 +13,7 @@ Usage:
     退出码 0 表示全部通过。定积分/广义积分直接用 sympy.integrate 带上下限计算并比对；
     变限积分求导用 sympy 对未求值 Integral 的求导能力验证；含绝对值/分段的按解答所用分段方式编码；
     带印刷疑误注的题按注中修正版编码 (6.4 题1(9), 6.4 题2(1), 6.4 题10)。
+    2026-12-12 电子化勘误（经老师核对纸质教材修正题面）：6.2 题2(1) 区间 [1,2]→[0,1]；6.2 题4 区间 [−1,1]→[−2,1]。
 
 """
 
@@ -57,6 +58,17 @@ chk(
     sp.limit(nn * (nn + 1) * (2 * nn + 1) / (6 * nn**3) + 1, nn, oo),
     sp.Rational(4, 3),
 )
+# ---- 6.1 题2: 四个和式取 f = p x + q 精确求和取极限, 应分别为 J/2, J, 2J, 4J, J = ∫_0^1 f dx ----
+# (和式上限须是单个符号: 写成 2*nn 时 sympy 的符号求和会算错, 故 (3)(4) 以项数 mm = 2nn 改写)
+k = sp.Symbol("k", integer=True, positive=True)
+mm = sp.Symbol("mm", positive=True)
+p, q = sp.symbols("p q", real=True)
+flin = p * x + q
+J2 = I(flin, (x, 0, 1))
+chk("6.1-2(1)", sp.limit(sp.summation(flin.subs(x, (2 * k - 1) / (2 * nn)) / (2 * nn), (k, 1, nn)), nn, oo), J2 / 2)
+chk("6.1-2(2)", sp.limit(sp.summation(flin.subs(x, (2 * k - 1) / (2 * nn)) / nn, (k, 1, nn)), nn, oo), J2)
+chk("6.1-2(3)", sp.limit(sp.summation(flin.subs(x, (k - 1) / mm) * 2 / mm, (k, 1, mm)), mm, oo), 2 * J2)
+chk("6.1-2(4)", sp.limit(sp.summation(flin.subs(x, k / mm) * 4 / mm, (k, 1, mm)), mm, oo), 4 * J2)
 chk("6.1-3(1)", I(2, (x, -1, 6)), 14)
 chk("6.1-3(2)", I(2 * x, (x, 0, 3)), 9)
 chk("6.1-3(3)", I(sp.sqrt(3 - x**2), (x, -sp.sqrt(3), sp.sqrt(3))), 3 * pi / 2)
@@ -66,8 +78,12 @@ chk("6.1-4(2)", I(1 / (1 + x) ** 2, (x, 0, 1)), sp.Rational(1, 2))
 chk("6.1-4(3)", I(1 / sp.sqrt(1 - x**2), (x, 0, 1)), pi / 2)
 
 # ---- 6.2 ----
+# 题2(1) 2026-12-12 勘误修正版: 区间 [0,1], 界 [-1,1]; 精确值 -1/3 须落在界内
+chk("6.2-2(1) 真值", I(2 * x**2 - 1, (x, 0, 1)), sp.Rational(-1, 3))
+chk_true("6.2-2(1) 界", -1 <= -sp.Rational(1, 3) <= 1)
 chk_true("6.2-2(4) 上界 6/5", float(I((5 - x) / (9 - x**2), (x, 0, 2)).evalf(8)) <= sp.Rational(6, 5))
-chk("6.2-4", I(abs(x), (x, -1, 1)), 1)
+# 题4 2026-12-12 勘误修正版: 区间 [-2,1], 按解答分段方式编码; 值 -1/2
+chk("6.2-4", I(x, (x, -2, -1)) + I(abs(x), (x, -1, 1)), sp.Rational(-1, 2))
 I1 = I(x / (2 * (1 + sp.cos(x))), (x, 0, 1))
 I2 = I(sp.log(1 + x) / (1 + sp.cos(x)), (x, 0, 1))
 I3 = I(2 * x / (1 + sp.sin(x)), (x, 0, 1))
