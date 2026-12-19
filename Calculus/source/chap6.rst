@@ -358,7 +358,7 @@
 
 1. 计算下列函数 :math:`y` 的导数 :math:`\dfrac{\mathrm{d}y}{\mathrm{d}x}`.
 
-   (1) :math:`\displaystyle y = \int_x^{\pi} \sin(1 + t^2) ~ \mathrm{d}t`; \qquad
+   (1) :math:`\displaystyle y = \int_0^{x} \sin(1 + t^2) ~ \mathrm{d}t`; \qquad
    (2) :math:`\displaystyle y = \int_0^{\sqrt{x}} \cos t^2 ~ \mathrm{d}t`;
 
    (3) :math:`\displaystyle y = \int_{\sin x}^{\cos x} e^{t^2} ~ \mathrm{d}t`; \qquad
@@ -372,10 +372,10 @@
 
    变限积分求导公式: :math:`\dfrac{\mathrm{d}}{\mathrm{d}x} \displaystyle \int_a^{\varphi(x)} f(t) ~ \mathrm{d}t = f\left( \varphi(x) \right) \varphi'(x)`.
 
-   (1). :math:`y = \displaystyle \int_x^{\pi} \sin(1+t^2) ~ \mathrm{d}t = -\int_{\pi}^{x} \sin(1+t^2) ~ \mathrm{d}t`, 故
+   (1). :math:`y = \displaystyle \int_0^{x} \sin(1+t^2) ~ \mathrm{d}t` 是上限函数, 由变限积分求导公式直接得
 
    .. math::
-      \dfrac{\mathrm{d}y}{\mathrm{d}x} = -\sin(1 + x^2).
+      \dfrac{\mathrm{d}y}{\mathrm{d}x} = \sin(1 + x^2).
 
    (2). 上限为 :math:`\varphi(x) = \sqrt{x}`, :math:`\varphi'(x) = \dfrac{1}{2\sqrt{x}}`:
 
@@ -436,7 +436,7 @@
 3. 计算下列定积分.
 
    (1) :math:`\displaystyle \int_0^1 e^x ~ \mathrm{d}x`; \qquad
-   (2) :math:`\displaystyle \int_1^2 (2x + 3) ~ \mathrm{d}x`;
+   (2) :math:`\displaystyle \int_0^1 (2x + 3) ~ \mathrm{d}x`;
 
    (3) :math:`\displaystyle \int_0^1 \dfrac{3x^4 + 3x^2 + 1}{x^2 + 1} ~ \mathrm{d}x`; \qquad
    (4) :math:`\displaystyle \int_0^{\frac{\pi}{4}} \tan^2 x ~ \mathrm{d}x`;
@@ -448,7 +448,7 @@
 
    (1). :math:`\displaystyle \int_0^1 e^x ~ \mathrm{d}x = \left[ e^x \right]_0^1 = e - 1`.
 
-   (2). :math:`\displaystyle \int_1^2 (2x + 3) ~ \mathrm{d}x = \left[ x^2 + 3x \right]_1^2 = 10 - 4 = 6`.
+   (2). :math:`\displaystyle \int_0^1 (2x + 3) ~ \mathrm{d}x = \left[ x^2 + 3x \right]_0^1 = 4`.
 
    (3). 先做除法 :math:`\dfrac{3x^4 + 3x^2 + 1}{x^2 + 1} = 3x^2 + \dfrac{1}{x^2 + 1}`:
 
@@ -576,25 +576,44 @@
 
 .. _ex-chap6-sec3-ex8:
 
-8. 设函数 :math:`f(x) = \displaystyle \int_0^x \lvert t^2 - x^2 \rvert ~ \mathrm{d}t` (:math:`x > 0`), 求
+8. 设函数 :math:`f(x) = \displaystyle \int_0^1 \lvert t^2 - x^2 \rvert ~ \mathrm{d}t` (:math:`x > 0`), 求
    :math:`f'(x)` 和 :math:`f(x)` 的最小值.
 
 .. proof:solution::
 
-   对固定的 :math:`x > 0`, 积分变量 :math:`t \in [0, x]` 满足 :math:`t^2 \leqslant x^2`, 故
-   :math:`\lvert t^2 - x^2 \rvert = x^2 - t^2`, 于是
+   积分变量 :math:`t` 取值于固定区间 :math:`[0, 1]`, :math:`x` 是参数, 需按
+   :math:`t^2 - x^2` 在 :math:`[0, 1]` 上的符号分段去绝对值.
+
+   当 :math:`0 < x \leqslant 1` 时, 以 :math:`t = x` 为界分段:
 
    .. math::
-      f(x) = \int_0^x (x^2 - t^2) ~ \mathrm{d}t = x^3 - \dfrac{x^3}{3} = \dfrac{2}{3} x^3,
+      f(x) = \int_0^x (x^2 - t^2) ~ \mathrm{d}t + \int_x^1 (t^2 - x^2) ~ \mathrm{d}t
+      = \dfrac{2}{3} x^3 + \left( \dfrac{1}{3} - x^2 + \dfrac{2}{3} x^3 \right)
+      = \dfrac{4}{3} x^3 - x^2 + \dfrac{1}{3};
 
-   从而
+   当 :math:`x > 1` 时, 对一切 :math:`t \in [0, 1]` 都有 :math:`t^2 \leqslant x^2`:
 
    .. math::
-      f'(x) = 2x^2.
+      f(x) = \int_0^1 (x^2 - t^2) ~ \mathrm{d}t = x^2 - \dfrac{1}{3}.
 
-   :math:`f(x)` 在 :math:`(0, +\infty)` 上严格单调增加, 因此没有最小值; 其下确界为
-   :math:`\displaystyle \lim_{x \to 0^+} \dfrac{2}{3}x^3 = 0`, 即 :math:`f(x)` 可任意接近 :math:`0` 但取不到.
-   (若把定义域放宽为 :math:`x \geqslant 0`, 则最小值 :math:`f(0) = 0`.)
+   分段求导:
+
+   .. math::
+      f'(x) = \begin{cases}
+         2x(2x - 1), & 0 < x < 1, \\
+         2x, & x > 1
+      \end{cases}
+      \qquad (f \text{ 在 } x = 1 \text{ 处连续, 左右导数都是 } 2).
+
+   当 :math:`0 < x < 1` 时, :math:`f' < 0` 于 :math:`\left( 0, \dfrac{1}{2} \right)`,
+   :math:`f' > 0` 于 :math:`\left( \dfrac{1}{2}, 1 \right)`, 故 :math:`x = \dfrac{1}{2}` 是最小值点,
+
+   .. math::
+      f\left( \dfrac{1}{2} \right) = \dfrac{4}{3} \cdot \dfrac{1}{8} - \dfrac{1}{4} + \dfrac{1}{3} = \dfrac{1}{4}.
+
+   又 :math:`x > 1` 时 :math:`f` 严格增加且 :math:`f(1) = \dfrac{2}{3} > \dfrac{1}{4}`,
+   :math:`\displaystyle \lim_{x \to 0^+} f(x) = \dfrac{1}{3} > \dfrac{1}{4}`, 故 :math:`f(x)` 的最小值为
+   :math:`f\left( \dfrac{1}{2} \right) = \dfrac{1}{4}`.
 
 .. _ex-chap6-sec4:
 

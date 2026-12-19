@@ -14,6 +14,8 @@ Usage:
     变限积分求导用 sympy 对未求值 Integral 的求导能力验证；含绝对值/分段的按解答所用分段方式编码；
     带印刷疑误注的题按注中修正版编码 (6.4 题1(9), 6.4 题2(1), 6.4 题10)。
     2026-12-12 电子化勘误（经老师核对纸质教材修正题面）：6.2 题2(1) 区间 [1,2]→[0,1]；6.2 题4 区间 [−1,1]→[−2,1]。
+    2026-12-19 电子化勘误（经老师核对纸质教材确认学生卷面正确）：6.3 题1(1) ∫ₓ^π→∫₀ˣ；6.3 题3(2) ∫₁²→∫₀¹；
+    6.3 题8 ∫₀ˣ→∫₀¹（解答改分段型 f=(4/3)x³−x²+1/3 (0<x≤1), x²−1/3 (x>1)，最小值 1/4 @ x=1/2）。
 
 """
 
@@ -98,7 +100,7 @@ chk("6.2-6(1)", I(sp.sqrt(1 - x**2), (x, 0, 1)), pi / 4)
 chk("6.2-6(2)", I(x**2, (x, 1, 5)) / 4, sp.Rational(31, 3))
 
 # ---- 6.3 题1: 变限积分求导 ----
-chk_true("6.3-1(1)", sp.simplify(sp.diff(sp.Integral(sp.sin(1 + t**2), (t, x, pi)), x) + sp.sin(1 + x**2)) == 0)
+chk_true("6.3-1(1)", sp.simplify(sp.diff(sp.Integral(sp.sin(1 + t**2), (t, 0, x)), x) - sp.sin(1 + x**2)) == 0)
 chk_true("6.3-1(2)", sp.simplify(sp.diff(sp.Integral(sp.cos(t**2), (t, 0, sp.sqrt(x))), x) - sp.cos(x) / (2 * sp.sqrt(x))) == 0)
 d3 = sp.diff(sp.Integral(sp.exp(t**2), (t, sp.sin(x), sp.cos(x))), x)
 want3 = -sp.exp(sp.cos(x) ** 2) * sp.sin(x) - sp.exp(sp.sin(x) ** 2) * sp.cos(x)
@@ -124,7 +126,7 @@ chk("6.3-2(2)", sp.limit((sp.Rational(2, 5) * x**5) / I(t * (t - sp.sin(t)), (t,
 
 # ---- 6.3 题3: 六个定积分 ----
 chk("6.3-3(1)", I(sp.exp(x), (x, 0, 1)), sp.E - 1)
-chk("6.3-3(2)", I(2 * x + 3, (x, 1, 2)), 6)
+chk("6.3-3(2)", I(2 * x + 3, (x, 0, 1)), 4)
 chk("6.3-3(3)", I(3 * x**2 + 1 / (1 + x**2), (x, 0, 1)), 1 + pi / 4)
 chk("6.3-3(4)", I(sp.tan(x) ** 2, (x, 0, pi / 4)), 1 - pi / 4)
 chk("6.3-3(5)", I(sp.sqrt(x) + 1 / sp.sqrt(x), (x, 1, 4)), sp.Rational(20, 3))
@@ -152,8 +154,19 @@ def f7(v):
 
 chk_true("6.3-7 符号", f7(1) == 0 and f7(0.5) < 0 < f7(-1))
 
-# ---- 6.3 题8: f = (2/3) x^3, f' = 2x^2 ----
-chk("6.3-8", sp.diff(sp.Rational(2, 3) * x**3, x), 2 * x**2)
+# ---- 6.3 题8: f = ∫_0^1 |t^2-x^2| dt 分段: (4/3)x^3-x^2+1/3 (0<x<=1), x^2-1/3 (x>1), 最小值 1/4 @ x=1/2 ----
+chk_true(
+    "6.3-8 表达式",
+    sp.simplify(I(x**2 - t**2, (t, 0, x)) + I(t**2 - x**2, (t, x, 1)) - (sp.Rational(4, 3) * x**3 - x**2 + sp.Rational(1, 3)))
+    == 0,
+)
+chk("6.3-8 最小值", (sp.Rational(4, 3) * x**3 - x**2 + sp.Rational(1, 3)).subs(x, sp.Rational(1, 2)), sp.Rational(1, 4))
+chk_true(
+    "6.3-8 定号",
+    sp.limit(sp.Rational(4, 3) * x**3 - x**2 + sp.Rational(1, 3), x, 0, "+") == sp.Rational(1, 3)
+    and sp.simplify(sp.diff(sp.Rational(4, 3) * x**3 - x**2 + sp.Rational(1, 3), x) - 2 * x * (2 * x - 1)) == 0
+    and (x**2 - sp.Rational(1, 3)).subs(x, 1) == sp.Rational(2, 3),
+)
 
 # ---- 6.4 题1: 12 个定积分 ----
 chk("s1(1)", I(sp.sin(x) ** 3 * sp.cos(x), (x, 0, pi / 2)), sp.Rational(1, 4))
