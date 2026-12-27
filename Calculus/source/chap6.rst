@@ -628,13 +628,13 @@
    (2) :math:`\displaystyle \int_0^3 \dfrac{1}{(3 + 2x)^2} ~ \mathrm{d}x`;
 
    (3) :math:`\displaystyle \int_0^3 \dfrac{x}{\sqrt{36 - x^2}} ~ \mathrm{d}x`; \qquad
-   (4) :math:`\displaystyle \int_1^2 \dfrac{1}{x \sqrt{1 + \ln x}} ~ \mathrm{d}x`;
+   (4) :math:`\displaystyle \int_1^{e^2} \dfrac{1}{x \sqrt{1 + \ln x}} ~ \mathrm{d}x`;
 
    (5) :math:`\displaystyle \int_0^1 \dfrac{\sqrt{x}}{1 + \sqrt{x}} ~ \mathrm{d}x`; \qquad
    (6) :math:`\displaystyle \int_0^1 (x^3 - x) \sqrt{1 - x^2} ~ \mathrm{d}x`;
 
    (7) :math:`\displaystyle \int_0^{\ln 5} \sqrt{e^x - 1} ~ \mathrm{d}x`; \qquad
-   (8) :math:`\displaystyle \int_{\frac{1}{\pi}}^{\frac{\pi}{2}} \dfrac{1}{x^2} \sin \dfrac{1}{x} ~ \mathrm{d}x`;
+   (8) :math:`\displaystyle \int_{\frac{1}{\pi}}^{\frac{2}{\pi}} \dfrac{1}{x^2} \sin \dfrac{1}{x} ~ \mathrm{d}x`;
 
    (9) :math:`\displaystyle \int_0^{\pi} \dfrac{x^2}{(4 - x^2) \sqrt{4 - x^2}} ~ \mathrm{d}x`; \qquad
    (10) :math:`\displaystyle \int_0^8 \dfrac{1}{1 + \sqrt[3]{x}} ~ \mathrm{d}x`;
@@ -650,11 +650,11 @@
 
    (3). :math:`\displaystyle \int_0^3 \dfrac{x ~ \mathrm{d}x}{\sqrt{36 - x^2}} = \left[ -\sqrt{36 - x^2} \right]_0^3 = 6 - \sqrt{27} = 6 - 3\sqrt{3}`.
 
-   (4). 令 :math:`u = 1 + \ln x`, :math:`\mathrm{d}u = \dfrac{\mathrm{d}x}{x}`, :math:`x: 1 \to 2` 对应 :math:`u: 1 \to 1 + \ln 2`:
+   (4). 令 :math:`u = 1 + \ln x`, :math:`\mathrm{d}u = \dfrac{\mathrm{d}x}{x}`, :math:`x: 1 \to e^2` 对应 :math:`u: 1 \to 3`:
 
    .. math::
-      \int_1^2 \dfrac{\mathrm{d}x}{x \sqrt{1 + \ln x}} = \int_1^{1+\ln 2} \dfrac{\mathrm{d}u}{\sqrt{u}}
-      = \left[ 2\sqrt{u} \right]_1^{1+\ln 2} = 2 \left( \sqrt{1 + \ln 2} - 1 \right).
+      \int_1^{e^2} \dfrac{\mathrm{d}x}{x \sqrt{1 + \ln x}} = \int_1^{3} \dfrac{\mathrm{d}u}{\sqrt{u}}
+      = \left[ 2\sqrt{u} \right]_1^{3} = 2 \left( \sqrt{3} - 1 \right).
 
    (5). 令 :math:`t = \sqrt{x}`, :math:`\mathrm{d}x = 2t ~ \mathrm{d}t`:
 
@@ -683,13 +683,13 @@
       = 2 \int_0^2 \left( 1 - \dfrac{1}{1 + t^2} \right) \mathrm{d}t
       = 4 - 2 \arctan 2.
 
-   (8). 令 :math:`u = \dfrac{1}{x}`, :math:`\mathrm{d}u = -\dfrac{\mathrm{d}x}{x^2}`; :math:`x: \dfrac{1}{\pi} \to \dfrac{\pi}{2}`
-   对应 :math:`u: \pi \to \dfrac{2}{\pi}`:
+   (8). 令 :math:`u = \dfrac{1}{x}`, :math:`\mathrm{d}u = -\dfrac{\mathrm{d}x}{x^2}`; :math:`x: \dfrac{1}{\pi} \to \dfrac{2}{\pi}`
+   对应 :math:`u: \pi \to \dfrac{\pi}{2}`:
 
    .. math::
-      \int_{\frac{1}{\pi}}^{\frac{\pi}{2}} \dfrac{1}{x^2} \sin \dfrac{1}{x} ~ \mathrm{d}x
-      = \int_{\frac{2}{\pi}}^{\pi} \sin u ~ \mathrm{d}u
-      = \left[ -\cos u \right]_{\frac{2}{\pi}}^{\pi} = 1 + \cos \dfrac{2}{\pi}.
+      \int_{\frac{1}{\pi}}^{\frac{2}{\pi}} \dfrac{1}{x^2} \sin \dfrac{1}{x} ~ \mathrm{d}x
+      = \int_{\frac{\pi}{2}}^{\pi} \sin u ~ \mathrm{d}u
+      = \left[ -\cos u \right]_{\frac{\pi}{2}}^{\pi} = 1.
 
    (9). 按印刷原文, 被积函数 :math:`\dfrac{x^2}{(4 - x^2)\sqrt{4 - x^2}}` 在 :math:`x > 2` 处无定义 (根号内为负),
      积分在 :math:`[0, \pi]` 上没有意义, 疑为分母印误.
@@ -748,7 +748,7 @@
    (1) :math:`\displaystyle \int_0^{\frac{\pi}{2}} x \sec^2 x ~ \mathrm{d}x`; \qquad
    (2) :math:`\displaystyle \int_0^{e - 1} \ln(x + 1) ~ \mathrm{d}x`;
 
-   (3) :math:`\displaystyle \int_0^{\frac{\pi}{2}} x \cos 2x ~ \mathrm{d}x`; \qquad
+   (3) :math:`\displaystyle \int_0^{\frac{\pi}{4}} x \cos 2x ~ \mathrm{d}x`; \qquad
    (4) :math:`\displaystyle \int_0^1 x e^{-x} ~ \mathrm{d}x`;
 
    (5) :math:`\displaystyle \int_0^{\frac{\sqrt{3}}{2}} \arccos x ~ \mathrm{d}x`; \qquad
@@ -780,9 +780,9 @@
    (3). 分部积分 (:math:`u = x`, :math:`\mathrm{d}v = \cos 2x ~ \mathrm{d}x`, :math:`v = \dfrac{\sin 2x}{2}`):
 
    .. math::
-      \int_0^{\frac{\pi}{2}} x \cos 2x ~ \mathrm{d}x
-      = \left[ \dfrac{x \sin 2x}{2} \right]_0^{\frac{\pi}{2}} - \dfrac{1}{2} \int_0^{\frac{\pi}{2}} \sin 2x ~ \mathrm{d}x
-      = 0 + \dfrac{1}{4} \left[ \cos 2x \right]_0^{\frac{\pi}{2}} = \dfrac{\cos \pi - \cos 0}{4} = -\dfrac{1}{2}.
+      \int_0^{\frac{\pi}{4}} x \cos 2x ~ \mathrm{d}x
+      = \left[ \dfrac{x \sin 2x}{2} \right]_0^{\frac{\pi}{4}} - \dfrac{1}{2} \int_0^{\frac{\pi}{4}} \sin 2x ~ \mathrm{d}x
+      = \dfrac{\pi}{8} + \dfrac{1}{4} \left[ \cos 2x \right]_0^{\frac{\pi}{4}} = \dfrac{\pi}{8} - \dfrac{1}{4}.
 
    (4). 分部积分:
 
@@ -1031,29 +1031,19 @@
 
 .. _ex-chap6-sec4-ex10:
 
-10. 已知函数 :math:`f(x) = \displaystyle \int_0^x \dfrac{\sin t}{x - t} ~ \mathrm{d}t`, 求
+10. 已知函数 :math:`f(x) = \displaystyle \int_0^x \dfrac{\sin t}{\pi - t} ~ \mathrm{d}t`, 求
     :math:`\displaystyle \int_0^{\pi} f(x) ~ \mathrm{d}x`.
 
 .. proof:solution::
 
-   .. note::
-      按印刷原文 :math:`f(x) = \displaystyle \int_0^x \dfrac{\sin t}{x - t} ~ \mathrm{d}t`, 当 :math:`t \to x^-` 时
-      被积函数 :math:`\sim \dfrac{\sin x}{x - t}` 无界, 对一般 :math:`x` 积分发散, 题面疑为印刷错误.
-      按同类题的通行版本, 应为乘积形式 :math:`f(x) = \displaystyle \int_0^x (x - t) \sin t ~ \mathrm{d}t`,
-      下面按此求解.
-
-   先算出 :math:`f(x)`: 分部积分两次 (或直接按 :math:`\int_0^x (x-t) g(t) ~ \mathrm{d}t = x \int_0^x g - \int_0^x t g ~ \mathrm{d}t` 展开):
+   当 :math:`t \to \pi^-` 时 :math:`\dfrac{\sin t}{\pi - t} \to 1`, 被积函数在 :math:`[0, \pi]` 上有界
+   (端点 :math:`t = \pi` 为可去间断), 故 :math:`f` 在 :math:`[0, \pi]` 上连续, 可交换积分次序:
 
    .. math::
-      f(x) = x \int_0^x \sin t ~ \mathrm{d}t - \int_0^x t \sin t ~ \mathrm{d}t
-      = x (1 - \cos x) - \left( \sin x - x \cos x \right)
-      = x - \sin x.
-
-   于是
-
-   .. math::
-      \int_0^{\pi} f(x) ~ \mathrm{d}x = \int_0^{\pi} (x - \sin x) ~ \mathrm{d}x
-      = \dfrac{\pi^2}{2} - \left[ -\cos x \right]_0^{\pi} = \dfrac{\pi^2}{2} - 2.
+      \int_0^{\pi} f(x) ~ \mathrm{d}x
+      = \int_0^{\pi} \left( \int_0^x \dfrac{\sin t}{\pi - t} ~ \mathrm{d}t \right) \mathrm{d}x
+      = \int_0^{\pi} \left( \int_t^{\pi} \mathrm{d}x \right) \dfrac{\sin t}{\pi - t} ~ \mathrm{d}t
+      = \int_0^{\pi} \sin t ~ \mathrm{d}t = 2.
 
 .. _ex-chap6-sec5:
 

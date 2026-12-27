@@ -12,7 +12,7 @@ Usage:
 
     退出码 0 表示全部通过。定积分/广义积分直接用 sympy.integrate 带上下限计算并比对；
     变限积分求导用 sympy 对未求值 Integral 的求导能力验证；含绝对值/分段的按解答所用分段方式编码；
-    带印刷疑误注的题按注中修正版编码 (6.4 题1(9), 6.4 题2(1), 6.4 题10)。
+    带印刷疑误注的题按注中修正版编码 (6.4 题1(9), 6.4 题2(1))。
     2026-12-12 电子化勘误（经老师核对纸质教材修正题面）：6.2 题2(1) 区间 [1,2]→[0,1]；6.2 题4 区间 [−1,1]→[−2,1]。
     2026-12-19 电子化勘误（经老师核对纸质教材确认学生卷面正确）：6.3 题1(1) ∫ₓ^π→∫₀ˣ；6.3 题3(2) ∫₁²→∫₀¹；
     6.3 题8 ∫₀ˣ→∫₀¹（解答改分段型 f=(4/3)x³−x²+1/3 (0<x≤1), x²−1/3 (x>1)，最小值 1/4 @ x=1/2）。
@@ -21,6 +21,7 @@ Usage:
 
 import sys
 
+import mpmath as mp
 import sympy as sp
 
 x = sp.Symbol("x", real=True)
@@ -172,13 +173,13 @@ chk_true(
 chk("s1(1)", I(sp.sin(x) ** 3 * sp.cos(x), (x, 0, pi / 2)), sp.Rational(1, 4))
 chk("s1(2)", I(1 / (3 + 2 * x) ** 2, (x, 0, 3)), sp.Rational(1, 9))
 chk("s1(3)", I(x / sp.sqrt(36 - x**2), (x, 0, 3)), 6 - 3 * sp.sqrt(3))
-chk("s1(4)", I(1 / (x * sp.sqrt(1 + sp.log(x))), (x, 1, 2)), 2 * (sp.sqrt(1 + sp.log(2)) - 1))
+chk("s1(4)", I(1 / (x * sp.sqrt(1 + sp.log(x))), (x, 1, sp.E**2)), 2 * (sp.sqrt(3) - 1))
 chk("s1(5)", I(sp.sqrt(x) / (1 + sp.sqrt(x)), (x, 0, 1)), 2 * sp.log(2) - 1)
 F6a = sp.Rational(1, 5) * (1 - x**2) ** sp.Rational(5, 2)
 chk_true("s1(6) 原函数", sp.simplify(sp.diff(F6a, x) - (x**3 - x) * sp.sqrt(1 - x**2)) == 0)
 chk("s1(6) 值", F6a.subs(x, 1) - F6a.subs(x, 0), -sp.Rational(1, 5))
 chk("s1(7)", I(sp.sqrt(sp.exp(x) - 1), (x, 0, sp.log(5))), 4 - 2 * sp.atan(2))
-chk("s1(8)", I(sp.sin(1 / x) / x**2, (x, 1 / pi, pi / 2)), 1 + sp.cos(2 / pi))
+chk("s1(8)", I(sp.sin(1 / x) / x**2, (x, 1 / pi, 2 / pi)), 1)
 chk_close(
     "s1(9) 修正版",
     I(x**2 / (4 + x**2) ** sp.Rational(3, 2), (x, 0, pi)).evalf(10),
@@ -194,7 +195,7 @@ chk_true("s1(12) 值", sp.simplify(F12.subs(x, 1) - sp.atan(sp.sqrt(2) / 2)) == 
 # ---- 6.4 题2: 8 个分部积分 (1) 按修正版上限 pi/4 ----
 chk("s2(1)", I(x * sp.sec(x) ** 2, (x, 0, pi / 4)), pi / 4 - sp.log(2) / 2)  # 印刷疑误修正版
 chk("s2(2)", I(sp.log(x + 1), (x, 0, sp.E - 1)), 1)
-chk("s2(3)", I(x * sp.cos(2 * x), (x, 0, pi / 2)), -sp.Rational(1, 2))
+chk("s2(3)", I(x * sp.cos(2 * x), (x, 0, pi / 4)), pi / 8 - sp.Rational(1, 4))
 chk("s2(4)", I(x * sp.exp(-x), (x, 0, 1)), 1 - 2 / sp.E)
 chk("s2(5)", I(sp.acos(x), (x, 0, sp.sqrt(3) / 2)), sp.sqrt(3) * pi / 12 + sp.Rational(1, 2))
 chk("s2(6)", I(x * 2**x, (x, 0, 1)), (2 * sp.log(2) - 1) / sp.log(2) ** 2)
@@ -226,8 +227,15 @@ chk_true(
     fq.subs(x, 2) == sp.Rational(1, 2) and sp.diff(fq, x).subs(x, 2) == 0 and I(fq, (x, 0, 2)) == 1,
 )
 
-# ---- 6.4 题10: 修正版 f = x - sin x, 积分 = pi^2/2 - 2 ----
-chk("s10", I(x - sp.sin(x), (x, 0, pi)), pi**2 / 2 - 2)  # 印刷疑误修正版
+# ---- 6.4 题10: f = ∫₀ˣ sint/(π−t)dt, 交换次序 ∫₀^π f = ∫₀^π sint = 2 ----
+
+
+def _f10(xx):
+    return mp.quad(lambda tt: mp.sin(mp.pi - tt) / (mp.pi - tt), [0, xx])
+
+
+chk_close("s10 数值(交换次序)", mp.quad(_f10, [0, mp.pi]), sp.Float(2, 10), 1e-9)
+chk_true("s10 化约恒等", sp.simplify(I(sp.sin(t), (t, 0, pi)) - 2) == 0)
 
 # ---- 6.5 题1: 10 个广义积分 (sympy 直接算不动的用原函数+FTC) ----
 chk("g1", I(x**3 * sp.exp(-(x**2)), (x, 0, oo)), sp.Rational(1, 2))
