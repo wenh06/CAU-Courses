@@ -955,6 +955,8 @@
 
    取 :math:`g(x) = \sqrt{|x|}`, 它是有界量, 此时 :math:`g(x) f(x) = \dfrac{\sqrt{|x|}}{x} \to \infty`, 乘积是无穷大.
 
+.. _ex-chap2-sec5-ex5:
+
 5. 设当 :math:`x \to x_0` 时, :math:`f(x) \sim g(x)`, 证明:
    :math:`f(x) - g(x) = o[g(x)]` 或者 :math:`f(x) - g(x) = o[f(x)]`.
 
@@ -1228,6 +1230,103 @@
 
    总之, 有 :math:`1 - \lvert x \rvert < x \left[ \dfrac{1}{x} \right] < 1 + \lvert x \rvert`,
    从而由夹逼准则知 :math:`\lim\limits_{x \to 0} x \left[ \dfrac{1}{x} \right] = 1`.
+
+.. _extra-chap2-sec5:
+
+§2.5 无穷大量与无穷小量
+--------------------------------------------
+
+在下面的讨论中, 设 :math:`x \to x_0` (或 :math:`x \to \infty`) 是某个取定的极限过程,
+:math:`g(x)` 在该过程中充分接近 :math:`x_0` (或充分大) 时不为零;
+文中出现的所有 :math:`O` 与 :math:`o` 均指该极限过程下的意义.
+
+**大 O 记号**: :math:`f(x) = O(g(x))` 表示存在常数 :math:`M > 0`, 使得
+:math:`\lvert f(x) \rvert \leqslant M \lvert g(x) \rvert` 对该过程中所有充分接近的 :math:`x` 成立,
+即 :math:`\dfrac{f(x)}{g(x)}` 在该过程中有界. 特别地, :math:`f(x) = O(1)` 就表示 :math:`f(x)` 有界.
+
+**小 o 记号**: :math:`f(x) = o(g(x))` 表示 :math:`\lim \dfrac{f(x)}{g(x)} = 0`.
+特别地, :math:`f(x) = o(1)` 就表示 :math:`f(x)` 是该极限过程中的无穷小量.
+
+由定义立知 :math:`f = o(g) \implies f = O(g)`, 但反之不然, 即小 o 是比大 O 更强的估计.
+例如 :math:`x \to 0` 时 :math:`\sin x = O(x)`, 但 :math:`\sin x \neq o(x)`,
+因为由重要极限 :math:`\lim\limits_{x \to 0} \dfrac{\sin x}{x} = 1 \neq 0`.
+
+小 o 记号与等价无穷小是同一件事的两种说法: :math:`f(x) \sim g(x)` 当且仅当
+:math:`f(x) - g(x) = o(g(x))` (一个方向正是 :ref:`§2.5 题 5 <ex-chap2-sec5-ex5>` 的结论,
+反方向由定义立得). 第四章学习 :ref:`泰勒公式 <ex-chap4_sec3>` 后, 还能把函数展开成
+"多项式 + 余项" 的形式, 如 :math:`f(x) = P_n(x) + o\left( (x - x_0)^n \right)`,
+余项正是用小 o 记号表示的.
+
+.. note::
+
+   大 O 给出的信息比小 o 多: 它对误差给出了显式的界, 而小 o 只断言误差趋于零, 不给出趋于零的速率.
+   例如 :math:`x \to 0` 时, 由 :math:`1 - \cos x \sim \dfrac{x^2}{2}` 可得
+   :math:`\cos x = 1 - \dfrac{x^2}{2} + o(x^2)`, 而仅由 :math:`\cos x \to 1`
+   (即 :math:`\cos x - 1 = o(1)`) 是得不到误差的阶的.
+   因此在可能的情况下, 应尽量使用大 O 或指定阶的小 o 来刻画误差.
+
+**运算法则**: 以下各条均在同一极限过程中成立, 都可由定义直接验证 (证明从略).
+等式按如下约定理解: 任取满足左端各条件的函数, 施以相应的运算后, 结果必满足右端的条件.
+
+(1). 常数因子可以自由进出: 对非零常数 :math:`c`,
+
+.. math::
+   c \cdot O(g) = O(g), \quad c \cdot o(g) = o(g), \quad
+   O(cg) = O(g), \quad o(cg) = o(g).
+
+(2). 加减法:
+
+.. math::
+   O(g) \pm O(g) = O(g), \quad O(g) \pm o(g) = O(g), \quad o(g) \pm o(g) = o(g).
+
+(3). 乘法:
+
+.. math::
+   O(g_1) \cdot O(g_2) = O(g_1 g_2), \quad o(g_1) \cdot O(g_2) = o(g_1 g_2), \quad
+   o(g_1) \cdot o(g_2) = o(g_1 g_2).
+
+特别地, :math:`\left( o(g) \right)^k = o(g^k)`; 取 :math:`g = x` 得 :math:`o(x^m) \cdot x^k = o(x^{m+k})`.
+
+(4). 传递性: 若 :math:`f = O(g)` 且 :math:`g = O(h)`, 则 :math:`f = O(h)`; 若 :math:`f = o(g)` 且
+:math:`g = o(h)`, 则 :math:`f = o(h)` (混合情形 :math:`f = O(g)`, :math:`g = o(h)`
+:math:`\implies` :math:`f = o(h)` 也成立).
+
+(5). 幂次的吸收 (:math:`x \to 0` 的情形): 当 :math:`m \leqslant n` 时,
+
+.. math::
+   o(x^n) \pm o(x^m) = o(x^m),
+
+即做加减时, 更高阶的无穷小被吸收进最低阶的余项. 例如 :ref:`§2.5 题 2 (4) <ex-chap2-sec5-ex2>` 中,
+由等价无穷小可把分子分母分别写成 :math:`\ln(1 + x^3) = x^3 + o(x^3)` 与
+:math:`\tan x - \sin x = \dfrac{x^3}{2} + o(x^3)` (后者用了法则 (3)), 于是
+
+.. math::
+   \dfrac{\ln(1 + x^3)}{\tan x - \sin x}
+   = \dfrac{x^3 + o(x^3)}{\frac{x^3}{2} + o(x^3)}
+   = \dfrac{1 + o(1)}{\frac{1}{2} + o(1)} \longrightarrow 2.
+
+(6). 指数上的应用: 若 :math:`f = g + o(1)`, 则 :math:`e^f \sim e^g`; 若 :math:`f = g + O(1)`,
+则 :math:`e^f` 与 :math:`e^g` 同阶, 即存在常数 :math:`c_1, c_2 > 0` 使得
+:math:`c_1 e^g \leqslant e^f \leqslant c_2 e^g`. 例如 :math:`x \to \infty` 时, 由
+:math:`\ln(1 + u) \sim u` (:math:`u = \dfrac{a}{x} \to 0`),
+
+.. math::
+   x \ln\left( 1 + \frac{a}{x} \right)
+   = a \cdot \dfrac{\ln\left( 1 + \frac{a}{x} \right)}{\frac{a}{x}}
+   = a \left( 1 + o(1) \right) = a + o(1),
+
+于是 :math:`\left( 1 + \dfrac{a}{x} \right)^x = e^{a + o(1)} \longrightarrow e^a`,
+这与第四章用洛必达法则计算 :ref:`§4.2 题 1 (7) <ex-chap4_sec2-ex1>` 的结果一致.
+
+(7). 一些常用的实例. :math:`x \to 0` 时, 由 :math:`\lvert \sin t \rvert \leqslant \lvert t \rvert` 知
+:math:`x^2 \sin \dfrac{1}{x} = o(x)` (这正是第四章 :ref:`§4.2 题 3 <ex-chap4_sec2-ex3>` 中
+不能用洛必达法则求极限的例子); 又由 :math:`1 - \cos x = 2 \sin^2 \dfrac{x}{2} \leqslant \dfrac{x^2}{2}`
+知 :math:`1 - \cos x = O(x^2)`. 第四章的 :ref:`泰勒公式 <ex-chap4_sec3>` 还将给出
+:math:`\sin x = x + O(x^3)`, :math:`e^x = 1 + x + O(x^2)` 等更精细的展开式.
+:math:`x \to +\infty` 时, 对任意固定的 :math:`\varepsilon, \alpha > 0`, 用第四章的洛必达法则易验证
+
+.. math::
+   \ln x = o(x^{\varepsilon}), \qquad x^{\alpha} = o(e^x).
 
 .. _extra-chap2-sec6:
 

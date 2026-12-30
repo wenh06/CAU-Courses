@@ -37,7 +37,10 @@
    .. math::
       m^* E = \inf_{\cup I_k \supset E} \sum\limits_{k=1}^\infty m I_k.
 
-   对于二维 (或更高维) 情形, 需要将区间集列改为矩体集列.
+   对于二维 (或更高维) 情形, 相应的等式仍然成立, 只需将区间集列改为矩体集列, 即
+   :math:`m^* (E) = \inf\limits_{\cup I_k \supset E} \sum\limits_{k=1}^\infty m I_k`
+   (:math:`I_k` 为 :math:`\mathbb{R}^n` 中的矩体), 证明与一维完全平行:
+   先对包含 :math:`E` 的开集作结构表示, 再用外测度的次可加性.
 
 .. _ex-2-25:
 
@@ -100,10 +103,11 @@
    .. math::
       f: \mathbb{R}^2 \to \mathbb{R}, \quad f(x, y) = x - y,
 
-   那么 :math:`f` 是一个线性映射, 从而是连续的. 令 :math:`\mathscr{B}` 为 :math:`\mathbb{R}` 中的 Borel 集构成的
-   :math:`\sigma` 代数, 那么由 :ref:`本节第 35 题 <ex-2-35>` 知 :math:`\{ f^{-1} (B) : B \in \mathscr{B} \}` 为
-   :math:`\mathbb{R}^2` 中的 :math:`\sigma` 代数. 由于开集在连续映射下的原像为开集, 所以这个 :math:`\sigma` 代数是
-   :math:`\mathbb{R}^2` 中的 Borel :math:`\sigma` 代数. 由于 :math:`D(E) = f^{-1} (E) = f^{-1} (F) \cup f^{-1} (Z)`,
+   那么 :math:`f` 是一个线性映射, 从而是连续的. 由于 :math:`F` 是 :math:`F_{\sigma}` 集, 可写
+   :math:`F = \bigcup\limits_{m=1}^{\infty} F_m`, 其中诸 :math:`F_m` 为闭集; 由 :math:`f` 连续,
+   每个 :math:`f^{-1} (F_m)` 都是 :math:`\mathbb{R}^2` 中的闭集, 从而
+   :math:`f^{-1} (F) = \bigcup\limits_{m=1}^{\infty} f^{-1} (F_m)` 是 :math:`\mathbb{R}^2` 中的
+   :math:`F_{\sigma}` 集, 特别地是 Borel 集. 由于 :math:`D(E) = f^{-1} (E) = f^{-1} (F) \cup f^{-1} (Z)`,
    其中 :math:`f^{-1} (F)` 为 :math:`\mathbb{R}^2` 中的 Borel 集, 只要证明 :math:`f^{-1} (Z)` 为
    :math:`\mathbb{R}^2` 中的零测集, 即有 :math:`D(E)` 为 :math:`\mathbb{R}^2` 中的可测集.
 
@@ -135,7 +139,6 @@
       = \varepsilon.
 
    由于 :math:`\varepsilon` 是任意的正数, 所以 :math:`\operatorname{pr}_1^{-1} (Z)` 为 :math:`\mathbb{R}^2` 中的零测集.
-   于是我们证明了 :math:`\operatorname{pr}_1^{-1} (Z)` 为 :math:`\mathbb{R}^2` 中的零测集.
 
    综上所述,
 
@@ -150,6 +153,15 @@
       :math:`f \circ T` 为可测函数. 那么这题就归结为证明 :math:`\operatorname{pr}_1: \mathbb{R}^2 \to \mathbb{R}` 为可测函数,
       以及在映射 :math:`\operatorname{pr}_1` 下, 零测集的原像仍为零测集.
 
+   .. note::
+      关于 :math:`f^{-1} (F)` 为 :math:`\mathbb{R}^2` 中的 Borel 集, 也可以从
+      :ref:`本节第 35 题 <ex-2-35>` 出发: 由第 35 题 (2) 知, 使 :math:`f^{-1} (B)` 为
+      :math:`\mathbb{R}^2` 中的 Borel 集的那些 :math:`B \subset \mathbb{R}` 构成
+      :math:`\mathbb{R}` 中的 :math:`\sigma` 代数; 又 :math:`f` 连续, :math:`\mathbb{R}` 的开集在
+      :math:`f` 下的原像是开集, 因而是 :math:`\mathbb{R}^2` 中的 Borel 集, 故这个
+      :math:`\sigma` 代数包含 :math:`\mathbb{R}` 的全体开集, 进而包含全体 Borel 集.
+      特别地, 对 Borel 集 :math:`F`, :math:`f^{-1} (F)` 是 :math:`\mathbb{R}^2` 中的 Borel 集.
+
 .. _ex-2-28:
 
 28. 设 :math:`A` 为一维可测集且 :math:`m A > 0`, 证明 :math:`A` 存在不可测子集.
@@ -157,34 +169,37 @@
 .. proof:proof::
 
    令 :math:`E_n` 为 :ref:`本章第 15 题 <ex-2-15>` 中的集列, 每个 :math:`E_n \subset [0, 1)` 都不可测, 两两互不相交,
-   并且 :math:`\displaystyle \bigcup_{n=1}^{\infty} E_n = [0, 1)`. 对 :math:`n, k \in \mathbb{N}`, 令
+   并且 :math:`\displaystyle \bigcup_{n=1}^{\infty} E_n = [0, 1)`. 对 :math:`n \in \mathbb{N}`, :math:`k \in \mathbb{Z}`, 令
 
    .. math::
       E_{n, k} = E_n + k = \{ x + k ~ : ~ x \in E_n \},
 
    那么 :math:`E_{n, k}` 也是不可测集, 两两互不相交, 且
-   :math:`\displaystyle \bigcup_{n, k \in \mathbb{N}} E_{n, k} = \mathbb{R}`.
+   :math:`\displaystyle \bigcup_{n \in \mathbb{N}, k \in \mathbb{Z}} E_{n, k} = \mathbb{R}`.
    令 :math:`A_{n, k} = A \cap E_{n, k}`, 那么 :math:`A_{n, k}` 两两互不相交, 且
-   :math:`\displaystyle \bigcup_{n, k \in \mathbb{N}} A_{n, k} = A`.
+   :math:`\displaystyle \bigcup_{n \in \mathbb{N}, k \in \mathbb{Z}} A_{n, k} = A`.
 
-   若对所有 :math:`n, k \in \mathbb{N}`, 集 :math:`A_{n, k}` 都是可测的, 那么由测度的 :math:`\sigma`-可加性知
-
-   .. math::
-      m A = \sum\limits_{n, k \in \mathbb{N}} m A_{n, k}.
-
-   由于 :math:`m A > 0`, 那么至少存在一个 :math:`n_0, k_0 \in \mathbb{N}`, 使得 :math:`m A_{n_0, k_0} > 0`.
-   那么对每个 :math:`n \in \mathbb{N}`, 可以找到 :math:`E_{n, k_0}` 中的正测度的可测子集
+   由于 :math:`m A > 0`, 那么至少存在一个 :math:`n_0 \in \mathbb{N}`, :math:`k_0 \in \mathbb{Z}`,
+   使得 :math:`m A_{n_0, k_0} > 0`. 记 :math:`\{ r_n \}_{n \in \mathbb{N}}` 为
+   :math:`\mathbb{Q} \cap [0, 1)` 的一个枚举. 对每个 :math:`n \in \mathbb{N}`, 令
 
    .. math::
-      (A_{n_0, k_0} - k_0 + r_n \bmod 1) + k_0 = \{ x + k_0 ~ : ~ x \in A_{n_0, k_0} - k_0 + r_n \bmod 1 \},
+      B_n = \left( A_{n_0, k_0} - k_0 + r_n \bmod 1 \right) + k_0
+      = \{ x + k_0 ~ : ~ x \in A_{n_0, k_0} - k_0 + r_n \bmod 1 \},
 
-   其中 :math:`\mathbb{Q} = \{ r_n \}_{n \in \mathbb{N}}` 是有理数集. 这些集合两两互不相交, 那么由测度的 :math:`\sigma`-可加性知
+   其中 ":math:`\bmod 1`" 表示减去不超过自身的最大整数, 使结果落在 :math:`[0, 1)` 中. 那么
+   :math:`B_n` 是可测集 (由可测集 :math:`A_{n_0, k_0} - k_0` 经平移与 :math:`\bmod 1` 得到, 而
+   :math:`\bmod 1` 是逐段平移), 且 :math:`m B_n = m A_{n_0, k_0} > 0`, :math:`B_n \subset [k_0, k_0+1)`.
+   又 :math:`B_n \subset \left( E_{n_0, k_0} + r_n \bmod 1 \right) + k_0 = E_{a(n)} + k_0 = E_{a(n), k_0}`,
+   其中 :math:`r_{a(n)} \equiv r_{n_0} + r_n \pmod 1`; 由 :math:`\{ r_n \}` 两两不同知 :math:`a` 是单射, 而
+   :math:`E_{n, k_0}` 两两互不相交, 故 :math:`B_n` 两两互不相交. 于是由测度的 :math:`\sigma`-可加性知
 
    .. math::
-      1 = m [k, k + 1) \geqslant \sum_{n \in \mathbb{N}} m \left( (A_{n_0, k_0} - k_0 + r_n \bmod 1) + k_0 \right)
+      1 = m [k_0, k_0 + 1) \geqslant \sum_{n \in \mathbb{N}} m B_n
       = \sum_{n \in \mathbb{N}} m A_{n_0, k_0} = \infty,
 
-   矛盾. 所以至少存在一个 :math:`n_0, k_0 \in \mathbb{N}`, 使得 :math:`A_{n_0, k_0}` 不可测.
+   矛盾. 所以至少存在一个 :math:`n_0 \in \mathbb{N}`, :math:`k_0 \in \mathbb{Z}`, 使得
+   :math:`A_{n_0, k_0}` 不可测.
 
 .. _ex-2-29:
 
@@ -205,8 +220,10 @@
       m(E \cap I) > c' m I.
 
    假设 :math:`m E < 1`, 那么 :math:`m \mathscr{C} E > 0`,
-   即 :math:`\mathscr{C} E` 是具有正测度的可测集, 那么根据引理 4.1, 对于数 :math:`\alpha = 1 - \dfrac{c'}{2} \in (0, 1)`,
-   存在开区间 :math:`J \subset (0, 1)`, 使得
+   即 :math:`\mathscr{C} E` 是具有正测度的可测集. 根据课本第二章 :math:`\S 4` 的引理
+   (正测度集 :math:`F` 与 :math:`\alpha \in (0, 1)`, 必存在开区间 :math:`J` 使 :math:`m (F \cap J) > \alpha m J`),
+   取 :math:`F = \mathscr{C} E`, :math:`\alpha = 1 - \dfrac{c'}{2} \in (0, 1)`,
+   则存在开区间 :math:`J \subset (0, 1)`, 使得
 
    .. math::
       :label: ex-2-29-eq-2
@@ -312,7 +329,7 @@
    3. 某个分量乘以常数加到另一个分量上:
       :math:`T(x_1, \dots, x_i, \dots, x_j, \dots, x_n) = (x_1, \dots, x_i + c x_j, \dots, x_j, \dots, x_n)`.
 
-   而又有 :math:`\det T_k \circ \cdots \circ T_1 = \det T_k \cdots \det T_1`, 所以只要证明对于上述三种变换, 结论成立即可.
+   而又有 :math:`\det \left( T_k \circ \cdots \circ T_1 \right) = \det T_k \cdots \det T_1`, 所以只要证明对于上述三种变换, 结论成立即可.
 
    :math:`\mathbb{R}^n` 中点集外测度的定义为该点集的 :math:`L`-覆盖的体积和的下确界, :math:`L`-覆盖由可数多个半开闭矩体构成,
    因此只要对半开闭矩体的变换证明结论成立即可. 任取一个半开闭矩体 :math:`I = [a_1, b_1) \times \cdots \times [a_n, b_n)`,
@@ -328,24 +345,52 @@
    对于第二类变换, 若 :math:`c > 0`, 则
    :math:`T(I) = [a_1, b_1) \times \cdots \times [c a_i, c b_i) \times \cdots \times [a_n, b_n)`,
    :math:`\det T = c`, 若 :math:`c < 0`, 则
-   :math:`T(I) = [b_1, a_1) \times \cdots \times [c b_i, c a_i) \times \cdots \times [b_n, a_n)`,
+   :math:`T(I) = [a_1, b_1) \times \cdots \times [c b_i, c a_i) \times \cdots \times [a_n, b_n)`,
    :math:`\det T = c`. 那么有
 
    .. math::
       m T(I) & = (b_1 - a_1) \cdots \lvert c b_i - c a_i \rvert \cdots (b_n - a_n)
-               = c (b_1 - a_1) \cdots (b_i - a_i) \cdots (b_n - a_n) \\
+               = \lvert c \rvert (b_1 - a_1) \cdots (b_i - a_i) \cdots (b_n - a_n) \\
       & = \lvert c \rvert m I = \lvert \det T \rvert m I.
 
-   对于第三类变换,
-   :math:`T(I) = [a_1, b_1) \times \cdots \times [a_i + c (b_j - a_j), b_i + c (b_j - a_j)) \times \cdots \times [a_j, b_j) \times \cdots \times [a_n, b_n)`,
-   :math:`\det T = 1`,
+   对于第三类变换, :math:`\det T = 1`. 此时 :math:`T(I)` 一般不再是矩体 (例如 :math:`n = 2`,
+   :math:`T(x_1, x_2) = (x_1 + x_2, x_2)`, :math:`I = [0, 1)^2` 时, :math:`T(I)` 是以
+   :math:`(0,0), (1,0), (1,1), (2,1)` 为顶点的平行四边形), 因此需要单独估计.
+   记 :math:`L = b_j - a_j`, 将 :math:`I` 沿第 :math:`j` 个坐标方向等分为 :math:`N` 份, 记第
+   :math:`s` 份为 :math:`I_s`, 其第 :math:`j` 个坐标范围为
+   :math:`\left[ a_j + (s-1)\frac{L}{N},\ a_j + s\frac{L}{N} \right)`, 其余坐标范围与 :math:`I` 相同.
+   当 :math:`x \in I_s` 时, :math:`x_i + c x_j` 落在一个长度为
+   :math:`(b_i - a_i) + \lvert c \rvert \frac{L}{N}` 的区间内, 而 :math:`x_j` 仍在原范围内, 故
 
    .. math::
-      m T(I) & = (b_1 - a_1) \cdots (b_i + c (b_j - a_j) - a_i - c (b_j - a_j)) \cdots (b_j - a_j) \cdots (b_n - a_n) \\
-      & = (b_1 - a_1) \cdots (b_i - a_i) \cdots (b_j - a_j) \cdots (b_n - a_n) \\
-      & = m I = \lvert \det T \rvert m I.
+      T(I) = \bigcup_{s=1}^{N} T(I_s) \subset \bigcup_{s=1}^{N} J_s,
 
-   综上所述, 对于任意的半开闭矩体 :math:`I`, 有 :math:`m T(I) = \lvert \det T \rvert m I`, 从而有
+   其中 :math:`J_s` 为半开闭矩体, 其第 :math:`j` 个坐标范围为
+   :math:`\left[ a_j + (s-1)\frac{L}{N},\ a_j + s\frac{L}{N} \right)`, 第 :math:`i` 个坐标范围为某个
+   长度为 :math:`(b_i - a_i) + \lvert c \rvert \frac{L}{N}` 的区间, 其余坐标与 :math:`I` 相同. 于是
+
+   .. math::
+      \sum_{s=1}^{N} m J_s
+      & = \prod_{k \neq i, j} (b_k - a_k) \cdot L \cdot \left( (b_i - a_i) + \lvert c \rvert \frac{L}{N} \right)
+      = m I + \frac{\lvert c \rvert L^2}{N} \prod_{k \neq i, j} (b_k - a_k),
+
+   从而 :math:`m^* T(I) \leqslant \sum\limits_{s=1}^{N} m J_s`, 令 :math:`N \to \infty` 得
+   :math:`m^* T(I) \leqslant m I`. 对 :math:`T^{-1}` (它也是第三类变换, 常数改为 :math:`-c`) 与
+   矩体 :math:`T(I)` 应用已证的估计, 得 :math:`m I = m^* \left( T^{-1} (T(I)) \right) \leqslant m^* T(I)`.
+   故对于第三类变换, 也有 :math:`m T(I) = m^* T(I) = m I = \lvert \det T \rvert m I`.
+
+   综上所述, 对于任意的半开闭矩体 :math:`I`, 有 :math:`m^* T(I) = m T(I) = \lvert \det T \rvert m I`.
+   对 :math:`E \subset \mathbb{R}^n` 的任意半开闭矩体覆盖 :math:`\{ I_k \}`, 有
+   :math:`T(E) \subset \bigcup\limits_{k=1}^{\infty} T(I_k)`, 从而
+
+   .. math::
+      m^* (T(E)) \leqslant \sum_{k=1}^{\infty} m^* \left( T(I_k) \right)
+      = \lvert \det T \rvert \sum_{k=1}^{\infty} m I_k,
+
+   对覆盖取下确界得 :math:`m^* (T(E)) \leqslant \lvert \det T \rvert m^* E`; 把已证的结论用于
+   :math:`T^{-1}` (它同样可分解为三类变换) 与集合 :math:`T(E)`, 得
+   :math:`m^* E = m^* \left( T^{-1} (T(E)) \right) \leqslant \lvert \det T^{-1} \rvert \, m^* (T(E))`,
+   即 :math:`m^* (T(E)) \geqslant \lvert \det T \rvert m^* E`. 综上,
    :math:`m^* (T(E)) = \lvert \det T \rvert m^* E`.
 
 .. _ex-2-33:
@@ -467,7 +512,7 @@
 
 .. proof:proof::
 
-   这题假设这些 :math:`V_k` 是互不相交的.
+   **这题假设这些 :math:`V_k` 是互不相交的.**
 
    由于每个 :math:`V_k` 中直径 :math:`d(V_k) \leqslant br`, 所以若 :math:`B(z, r)` 与 :math:`\overline{V}_k` 相交,
    那么 :math:`B(z, r) \cup \overline{V}_k \subset B(z, (1+b)r)`. 设球 :math:`B(z, (1+b)r)` 中能容纳半径为 :math:`ar`
@@ -650,7 +695,15 @@
       即 :math:`A \in \sigma (f^{-1} (\mathscr{S}))`. 综上所述, 有
       :math:`f^{-1} (f_* (\sigma (f^{-1} (\mathscr{S})))) \subset \sigma (f^{-1} (\mathscr{S}))`.
 
-      事实上, 很容易看出, :eq:`ex-2-37-eq-1` 中的包含关系实际上是等号关系, 即有
+      事实上, :eq:`ex-2-37-eq-1` 中的包含关系实际上是等号关系. 一方面, 形如
+      :math:`f^{-1} (S)` (:math:`S \in \mathscr{S}`) 的集合都满足
+      :math:`f^{-1} (S) = f^{-1} \left( f \left( f^{-1} (S) \right) \right)`, 且满足
+      :math:`A = f^{-1} (f (A))` 的集合在取余与可数并下封闭
+      (因 :math:`f^{-1}` 与 :math:`f` 都保持余运算与并运算), 故
+      :math:`\sigma (f^{-1} (\mathscr{S}))` 中每个 :math:`A` 都满足 :math:`A = f^{-1} (f (A))`;
+      于是取 :math:`B = f (A)`, 由 :math:`f^{-1} (B) = A \in \sigma (f^{-1} (\mathscr{S}))` 知
+      :math:`B \in f_* (\sigma (f^{-1} (\mathscr{S})))`, 从而
+      :math:`A \in f^{-1} (f_* (\sigma (f^{-1} (\mathscr{S}))))`. 即有
 
       .. math::
          f^{-1} (f_* (\sigma (f^{-1} (\mathscr{S})))) = \sigma (f^{-1} (\mathscr{S})).

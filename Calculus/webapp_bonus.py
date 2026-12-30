@@ -5,10 +5,14 @@
 格式: 日期,学号,姓名 —— 一行 = 一次回答, 同一学生可重复出现; 日期可留空
 
 页面第二个 tab「平时成绩测算」：输入学号（纯数字，位数与 CSV 记录一致；
-匹配不到按 +0 分），按作业/期中占比与目标分实时折算达到目标所需的最低期中卷面分
-（回答问题加分为平时成绩上的绝对加分）。作业平均成绩预设 9.5 分。
+匹配不到按 +0 分），按平时成绩构成与目标分实时折算达到目标所需的最低期中卷面分
+（回答问题加分为满分尺度上的绝对加分）。作业平均成绩预设满分 10 分。
 「已考完期中考试」开关：开启后改为输入期中卷面分（0~100，默认空），
 实时预估平时成绩总分（四舍五入取整，封顶所选满分）。
+
+平时成绩构成（均按百分制计算后换算到绝对分值，页面不展示构成与扣分明细）：
+作业 60%、期中 25%、基础分（出勤分）15%（百分制下满分 15 分，
+扣分名单每条 -1、下限 0），数据文件 data/2026秋扣分记录.csv 与加分记录同格式。
 
 学期窗口由系统日期动态推断（每年 9 月 1 日至次年 2 月 1 日）；加分记录文件的
 last modified 不在窗口内视为本学期尚无记录，不计算、不展示。
@@ -26,6 +30,7 @@ import pandas as pd
 import streamlit as st
 
 DATA_FILE = Path(__file__).parent.joinpath("data/2026秋回答问题加分记录.csv")
+DEDUCT_FILE = Path(__file__).parent.joinpath("data/2026秋扣分记录.csv")
 
 
 def semester_window(today: date) -> tuple[date, date, int] | None:
@@ -47,12 +52,17 @@ Path(__file__).parent.joinpath(".logs").mkdir(exist_ok=True)
 
 MEDALS = {1: "🥇 ", 2: "🥈 ", 3: "🥉 "}
 
-# ── 平时成绩构成（按课程政策在此调整）────────────────────────────────
-FULL_SCORE_OPTIONS = [30, 40]  # 平时成绩满分可选项（分）
-BONUS_PER_ANSWER = 1  # 每次回答问题加的分（平时成绩尺度上的绝对加分）
+# ── 平时成绩构成（按课程政策在此调整；页面不展示构成与扣分明细）──────
+# 百分制平时分 = 出勤 + 作业/10×100×作业占比 + 期中卷面/100×100×期中占比
+# 平时成绩(绝对分值) = 百分制平时分/100 × 满分 + 加分(BONUS_ABSOLUTE=True 时直接累加)
+FULL_SCORE_OPTIONS = [30, 40]  # 平时成绩满分可选项（绝对分值）
+BONUS_PER_ANSWER = 1  # 每次回答问题加的分（满分尺度上的绝对加分）
 BONUS_ABSOLUTE = True  # 回答问题加分是否为绝对分值（直接累加）而非折算（100分）占比
-HOMEWORK_RATIO = 0.7  # 作业（10 分制）折算占平时成绩的比例
-MIDTERM_RATIO = 0.3  # 期中（百分制）折算占平时成绩的比例，与作业占比之和应为 1
+BASE_ATTENDANCE_WEIGHT = 0.15  # 基础分（出勤分）占比：百分制下满分 15 分
+HOMEWORK_WEIGHT = 0.60  # 作业占比：10 分制折入百分制
+MIDTERM_WEIGHT = 0.25  # 期中占比：百分制卷面折入
+ATTENDANCE_FULL = BASE_ATTENDANCE_WEIGHT * 100  # 出勤分满分（百分制下 15 分）
+DEDUCT_PER_RECORD = 1  # 扣分名单每条扣的出勤分（百分制，下限 0）
 
 
 def fmt_ts(ts: float) -> str:
@@ -60,30 +70,30 @@ def fmt_ts(ts: float) -> str:
     return datetime.fromtimestamp(ts).strftime("%Y-%m-%d %H:%M:%S")
 
 
-def midterm_needed(full_score: int, homework: float, target: int, bonus: float) -> float:
+def midterm_needed(base_pct: float, homework: float, target: int, bonus: float, full_score: int) -> float:
     """求达到目标平时成绩所需的最低期中卷面分（百分制）。
 
-    平时成绩 = 作业折算 + 期中折算 + 回答问题加分（绝对分值，直接累加）：
-      作业折算 = 作业平均/10 × 满分 × HOMEWORK_RATIO   （10 分制 → 满分尺度）
-      期中折算 = 期中卷面/100 × 满分 × MIDTERM_RATIO   （百分制 → 满分尺度）
-    令三者之和等于 target，解出期中卷面分。
+    百分制平时分 = 出勤 base_pct + 作业/10×100×HOMEWORK_WEIGHT + 期中卷面/100×100×MIDTERM_WEIGHT
+    平时成绩（绝对分值）= 百分制平时分/100 × full_score + bonus（绝对加分）
+    令平时成绩等于 target，解出期中卷面分。
     """
-    homework_pts = homework / 10 * full_score * HOMEWORK_RATIO
-    return (target - bonus - homework_pts) / (full_score * MIDTERM_RATIO) * 100
+    needed_pct = (target - bonus) * 100 / full_score  # 所需的百分制平时分
+    homework_pct = homework / 10 * 100 * HOMEWORK_WEIGHT
+    return (needed_pct - base_pct - homework_pct) / MIDTERM_WEIGHT
 
 
 @st.cache_data
-def load_records(mtime: float) -> pd.DataFrame:
-    """读取加分记录，返回 [日期, 学号, 姓名] 长表。
+def load_records(mtime: float, path: str) -> pd.DataFrame:
+    """读取记录文件（加分/扣分同格式），返回 [日期, 学号, 姓名] 长表。
 
-    mtime 为文件修改时间，文件更新则自动失效缓存。
+    mtime/path 均参与缓存键，文件更新则自动失效缓存。
     """
-    if not DATA_FILE.exists():
+    if not Path(path).exists():
         return pd.DataFrame(columns=["日期", "学号", "姓名"])
     try:
-        df = pd.read_csv(DATA_FILE, dtype=str, keep_default_na=False, encoding="utf-8-sig")
+        df = pd.read_csv(path, dtype=str, keep_default_na=False, encoding="utf-8-sig")
     except UnicodeDecodeError:  # Excel 另存的 GBK
-        df = pd.read_csv(DATA_FILE, dtype=str, keep_default_na=False, encoding="gb18030")
+        df = pd.read_csv(path, dtype=str, keep_default_na=False, encoding="gb18030")
     if "日期" not in df.columns:
         df["日期"] = ""
     df["学号"] = df["学号"].str.strip().str.replace(r"\.0$", "", regex=True)
@@ -93,9 +103,9 @@ def load_records(mtime: float) -> pd.DataFrame:
 
 
 @st.cache_data
-def load_leaderboard(mtime: float) -> pd.DataFrame:
+def load_leaderboard(mtime: float, path: str) -> pd.DataFrame:
     """按学号聚合回答次数，返回 [排名, 姓名, 学号, 次数]，并列同名次。"""
-    records = load_records(mtime)
+    records = load_records(mtime, path)
     if records.empty:
         return pd.DataFrame(columns=["排名", "姓名", "学号", "次数"])
     df = (
@@ -111,8 +121,10 @@ def load_leaderboard(mtime: float) -> pd.DataFrame:
 
 # ── 加载数据 ─────────────────────────────────────────────────────────
 records_mtime = DATA_FILE.stat().st_mtime if DATA_FILE.exists() else 0
-records = load_records(records_mtime)
-leaderboard = load_leaderboard(records_mtime)
+deduct_mtime = DEDUCT_FILE.stat().st_mtime if DEDUCT_FILE.exists() else 0
+records = load_records(records_mtime, str(DATA_FILE))
+leaderboard = load_leaderboard(records_mtime, str(DATA_FILE))
+deduct_records = load_records(deduct_mtime, str(DEDUCT_FILE))
 
 # ── 学期门控：记录文件 mtime 不在当前学期窗口内 → 不计算、不展示 ──────
 mtime_date = datetime.fromtimestamp(records_mtime).date() if records_mtime else None
@@ -186,10 +198,14 @@ with tab_calc:
         c_full, c_hw, c_io = st.columns(3)
         full_score = c_full.selectbox("平时成绩满分（分）", FULL_SCORE_OPTIONS, index=0)
         homework = c_hw.number_input(
-            "作业平均成绩（0~10 分，自行计算）", min_value=0.0, max_value=10.0, value=9.5, step=0.1, format="%.2f"
+            "作业平均成绩（0~10 分，自行计算）", min_value=0.0, max_value=10.0, value=10.0, step=0.1, format="%.2f"
         )
         name = row["姓名"].iloc[0] if not row.empty else ""
         who = f"{name}同学" if name else "你"
+
+        # 出勤（百分制）：扣分名单每条 -1，下限 0；页面不展示扣分信息
+        deduct_count = int(deduct_records["学号"].value_counts().get(sid, 0))
+        base_pct = max(0.0, ATTENDANCE_FULL - deduct_count * DEDUCT_PER_RECORD)
 
         if not BONUS_ABSOLUTE:
             bonus = bonus / 100 * full_score  # 折算为满分尺度上的加分
@@ -202,19 +218,21 @@ with tab_calc:
             if midterm is None:
                 st.info("输入期中考试分数后自动计算")
             else:
-                total = homework / 10 * full_score * HOMEWORK_RATIO + midterm / 100 * full_score * MIDTERM_RATIO + bonus
+                total_pct = base_pct + homework / 10 * 100 * HOMEWORK_WEIGHT + midterm / 100 * 100 * MIDTERM_WEIGHT
+                total = total_pct / 100 * full_score + bonus
                 total = min(int(round(total, 2) + 0.5), full_score)  # 先按2位小数归整再四舍五入取整, 封顶满分
                 st.success(f"🧾 {who}预估平时成绩 **{total}** 分（满分 {full_score} 分，已计入加分 +{bonus:g} 分）")
         else:
             # ── 考前模式：求达到目标平时成绩所需的最低期中卷面分 ──
             target = c_io.number_input("目标平时成绩（分）", min_value=0, max_value=full_score, value=full_score, step=1)
-            needed = midterm_needed(full_score, homework, target, bonus)
+            needed = midterm_needed(base_pct, homework, target, bonus, full_score)
             if needed <= 0:
                 st.success(
                     f"🎉 {who}即使期中 0 分也能达到目标平时成绩（折合期中富余 {-needed:.1f} 分，已计入加分 +{bonus:g} 分）"
                 )
             elif needed > 100:
-                best = homework / 10 * full_score * HOMEWORK_RATIO + full_score * MIDTERM_RATIO + bonus
+                best_pct = base_pct + homework / 10 * 100 * HOMEWORK_WEIGHT + 100 * MIDTERM_WEIGHT
+                best = best_pct / 100 * full_score + bonus
                 st.warning(
                     f"{who}即使期中满分（100 分）也达不到目标：平时成绩最高 **{best:.1f}** 分，"
                     f"还差 {target - best:.1f} 分（已计入加分 +{bonus:g} 分）"

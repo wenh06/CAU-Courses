@@ -77,10 +77,11 @@
    由于 :math:`\varepsilon` 是任意的, 所以有 :math:`m_* E + m_* A \leqslant m_* (E \cup A) + m_* (E \cap A)`.
 
    .. note::
-      本题虽然限定在了 :math:`\mathbb{R}` 上, 但是以上证明只利用了 Carathéodory 条件, 所以对于一般的测度空间也是成立的.
+      本题主恒等式 (对可测 :math:`E` 成立的等式) 的证明只利用了 Carathéodory 条件, 因而对一般的测度空间也成立;
+      后面对 :math:`E` 不可测情形的讨论则用到了勒贝格外测度的正则性与内测度, 是勒贝格测度特有的.
 
    .. note::
-      当 :math:`E` 不可测时, 有可能成立严格不等式 :math:`m_* E + m_* A > m_* (E \cup A) + m_* (E \cap A)`.
+      当 :math:`E` 不可测时, 有可能成立严格不等式 :math:`m_* E + m_* A < m_* (E \cup A) + m_* (E \cap A)`.
       例如, 取 :math:`[0, 1]` 中一个不可测集 :math:`E`, 以及 :math:`A = [0, 1] \setminus E`.
       这样的 :math:`E` 的存在性可以参考 :ref:`本章第 28 题 <ex-2-28>`. 那么有
 
@@ -214,8 +215,15 @@
    .. math::
       E_n = E + r_n \bmod 1 = \{ x + r_n \bmod 1 : x \in E \},
 
-   :math:`n \in \mathbb{N}, \mathbb{Q} = \{r_n\}_{n \in \mathbb{N}}`, 那么 :math:`E_n` 互不相交,
-   且 :math:`\bigcup\limits_{n=1}^\infty E_n = [0, 1)`, 从而有
+   :math:`n \in \mathbb{N}`, 其中 :math:`\{ r_n \}_{n \in \mathbb{N}}` 是
+   :math:`\mathbb{Q} \cap [0, 1)` 的一个枚举 (注意不能枚举全体有理数: 当
+   :math:`r_m - r_n \in \mathbb{Z}` 时 :math:`E_m = E_n`, 集列会出现重复). 那么 :math:`E_n`
+   两两互不相交: 若 :math:`(E + r_m \bmod 1) \cap (E + r_n \bmod 1) \neq \emptyset` (:math:`m \neq n`),
+   则存在 :math:`e_1, e_2 \in E` 使 :math:`e_1 - e_2 \equiv r_n - r_m \pmod 1`, 于是
+   :math:`e_1 - e_2 \in \mathbb{Q}`, 由 :math:`E` 的取法 (每个等价类只取一个代表元) 得
+   :math:`e_1 = e_2`, 进而 :math:`r_m = r_n`, 矛盾. 又对任意 :math:`y \in [0, 1)`, 取
+   :math:`e \in E` 与 :math:`r = (y - e) \bmod 1 \in \mathbb{Q} \cap [0, 1)`, 则
+   :math:`y = e + r \bmod 1`, 故 :math:`\bigcup\limits_{n=1}^\infty E_n = [0, 1)`, 从而有
 
    .. math::
       m^* \left( \bigcup_{n=1}^\infty E_n \right) = m^* [0, 1) = 1 < \sum_{n=1}^\infty m^* (E_n) = +\infty.
@@ -279,15 +287,16 @@
 
 .. proof:proof::
 
-   令 :math:`A = \bigcap\limits_{k=1}^n A_k`, 假设 :math:`m A = 0`, 令基本集 :math:`X = [0, 1]`, 那么有
+   令 :math:`A = \bigcap\limits_{k=1}^n A_k`, 假设 :math:`m A = 0`, 令基本集 :math:`X = [0, 1]`,
+   以下 :math:`\mathscr{C}` 均指关于 :math:`[0, 1]` 取补, 那么有
 
    .. math::
       1 & = m \left( [0, 1] \setminus A \right) = m \left( [0, 1] \cap \mathscr{C} A \right) \\
       & = m \left( [0, 1] \cap \mathscr{C} \left( \bigcap\limits_{k=1}^n A_k \right) \right)
       = m \left( [0, 1] \cap \left( \bigcup\limits_{k=1}^n \mathscr{C} A_k \right) \right) \\
-      & = m \left( \bigcup\limits_{k=1}^n \left( [0, 1] \cap \mathscr{C} A_k \right) \right)
-        = m \left( \bigcup\limits_{k=1}^n \mathscr{C} A_k \right) \\
-      & \leqslant \sum \limits_{k=1}^n m \mathscr{C} A_k = \sum \limits_{k=1}^n \left( 1 - m A_k \right) \\
+      & = m \left( \bigcup\limits_{k=1}^n \left( [0, 1] \setminus A_k \right) \right) \\
+      & \leqslant \sum \limits_{k=1}^n m \left( [0, 1] \setminus A_k \right)
+        = \sum \limits_{k=1}^n \left( 1 - m A_k \right) \\
       & = n - \sum \limits_{k=1}^n m A_k < 1,
 
    矛盾, 所以 :math:`m A = m \left( \bigcap\limits_{k=1}^n A_k \right) > 0`.

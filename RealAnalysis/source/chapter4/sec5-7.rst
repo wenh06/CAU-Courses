@@ -75,21 +75,71 @@
 
 .. proof:proof::
 
-   任意复值函数 :math:`\varphi(x)` 可以写成 :math:`\varphi(x) = \rho(x) e^{i \theta(x)}`,
-   其中 :math:`\rho(x), \theta(x)` 为实值函数.
-   由题设条件 :math:`\rho(x) = \lvert \varphi(x) \rvert = 1` 知 :math:`\varphi(x) = e^{i \theta(x)}`.
-   又由题设条件 :math:`\varphi(x + y) = \varphi(x) \varphi(y)`, 有
+   先证 :math:`\varphi(0) = 1`: 由 :math:`\varphi(0) = \varphi(0 + 0) = \varphi(0)^2` 知
+   :math:`\varphi(0) \in \{ 0, 1 \}`, 又 :math:`\lvert \varphi(0) \rvert = 1`, 故 :math:`\varphi(0) = 1`.
+   由 :math:`\varphi` 在 :math:`0` 处连续, 可取 :math:`\delta > 0`, 使得 :math:`\lvert t \rvert < \delta`
+   时 :math:`\lvert \varphi(t) - 1 \rvert < 1`, 此时 :math:`\operatorname{Re} \varphi(t) > \dfrac{1}{2}`,
+   即 :math:`\varphi(t)` 落在单位圆周的右半开弧上. 令
 
    .. math::
-      e^{i \theta(x + y)} = e^{i \theta(x)} e^{i \theta(y)}.
+      \theta_0 (t) = \arcsin \big( \operatorname{Im} \varphi(t) \big), \quad \lvert t \rvert < \delta,
 
-   于是有
+   右半开弧上的每个点恰有一个辐角落在 :math:`\left( -\dfrac{\pi}{2}, \dfrac{\pi}{2} \right)` 中, 而对单位圆周上的点
+   :math:`z = e^{i \alpha}` (:math:`\alpha \in \left( -\dfrac{\pi}{2}, \dfrac{\pi}{2} \right)`) 有
+   :math:`\sin \alpha = \operatorname{Im} z`, 即 :math:`\alpha = \arcsin (\operatorname{Im} z)`, 因此
+   :math:`\theta_0 (t)` 就是 :math:`\varphi(t)` 的那个辐角, 即 :math:`\varphi(t) = e^{i \theta_0 (t)}`;
+   且 :math:`\theta_0` 是连续的, :math:`\theta_0 (0) = 0`, :math:`\lvert \theta_0 (t) \rvert < \dfrac{\pi}{2}`.
+
+   在这个小邻域内可以建立严格等式 (这是整个证明的关键): 当
+   :math:`\lvert x \rvert, \lvert y \rvert, \lvert x + y \rvert < \delta` 时,
 
    .. math::
-      \theta(x + y) = \theta(x) + \theta(y).
+      e^{i \theta_0 (x + y)} = \varphi(x + y) = \varphi(x) \varphi(y)
+      = e^{i \theta_0 (x)} e^{i \theta_0 (y)} = e^{i \left( \theta_0 (x) + \theta_0 (y) \right)},
 
-   这里不写 :math:`+ 2 \pi k` 是因为 :math:`e^{2 \pi i k} = 1`. 令 :math:`\lambda = \theta(1)`.
-   首先有 :math:`\theta(0) = \theta(0 + 0) = \theta(0) + \theta(0)`, 从而 :math:`\theta(0) = 0`.
+   于是 :math:`\theta_0 (x + y) - \theta_0 (x) - \theta_0 (y) \in 2 \pi \mathbb{Z}`. 但另一方面, 由三角不等式,
+
+   .. math::
+      \big\lvert \theta_0 (x + y) - \theta_0 (x) - \theta_0 (y) \big\rvert
+      \leqslant \lvert \theta_0 (x + y) \rvert + \lvert \theta_0 (x) \rvert + \lvert \theta_0 (y) \rvert
+      < \dfrac{3 \pi}{2} < 2 \pi,
+
+   而绝对值小于 :math:`2 \pi` 的数中, :math:`2 \pi` 的整数倍只有 :math:`0`, 故在这个小邻域内
+   :math:`\theta_0 (x + y) = \theta_0 (x) + \theta_0 (y)` 严格成立.
+
+   现在把 :math:`\theta_0` 延拓到整个 :math:`\mathbb{R}` 上: 对任意 :math:`x \in \mathbb{R}`, 取
+   :math:`n \in \mathbb{N}` 使 :math:`\lvert x / n \rvert < \delta`, 令
+
+   .. math::
+      \theta(x) = n \, \theta_0 \left( \dfrac{x}{n} \right).
+
+   这个定义是合理的, 即与 :math:`n` 的选取无关: 设 :math:`m, n` 都满足要求, 则
+   :math:`\left\lvert \dfrac{x}{mn} \right\rvert < \delta`, 逐次应用局部可加性 (诸部分和
+   :math:`k x / (mn)`, :math:`1 \leqslant k \leqslant m, n`, 的绝对值都不超过 :math:`\lvert x / n \rvert < \delta`,
+   故每一步都在许可范围内), 得
+
+   .. math::
+      \theta_0 \left( \dfrac{x}{n} \right) = m \, \theta_0 \left( \dfrac{x}{mn} \right), \quad
+      \theta_0 \left( \dfrac{x}{m} \right) = n \, \theta_0 \left( \dfrac{x}{mn} \right),
+
+   从而 :math:`n \, \theta_0 \left( \dfrac{x}{n} \right) = m \, \theta_0 \left( \dfrac{x}{m} \right)`.
+   此外, 反复应用题设的函数方程知 :math:`\varphi(x) = \varphi \left( \dfrac{x}{n} \right)^n
+   = e^{i \theta(x)}`. :math:`\theta` 还是可加的: 取 :math:`n` 使
+   :math:`\lvert x / n \rvert, \lvert y / n \rvert, \lvert (x + y) / n \rvert < \delta`, 则
+
+   .. math::
+      \theta(x + y) = n \, \theta_0 \left( \dfrac{x}{n} + \dfrac{y}{n} \right)
+      = n \, \theta_0 \left( \dfrac{x}{n} \right) + n \, \theta_0 \left( \dfrac{y}{n} \right)
+      = \theta(x) + \theta(y).
+
+   又 :math:`\theta(0) = n \, \theta_0 (0) = 0`, 且 :math:`\lvert h \rvert < \delta` 时
+   :math:`\theta(h) = \theta_0 (h) \to \theta_0 (0) = 0 ~ (h \to 0)`, 于是对任意 :math:`x`,
+
+   .. math::
+      \lim_{h \to 0} \big( \theta(x + h) - \theta(x) \big) = \lim_{h \to 0} \theta(h) = 0,
+
+   即 :math:`\theta` 处处连续. 至此我们构造了一个处处连续的可加实值函数 :math:`\theta`, 且
+   :math:`\varphi(x) = e^{i \theta(x)}`, 下面沿用对可加函数的标准论证. 令 :math:`\lambda = \theta(1)`.
    对于 :math:`n \in \mathbb{N}`, 有
 
    .. math::
@@ -99,41 +149,51 @@
    有 :math:`\theta(n) = n \lambda`. 对于有理数 :math:`r = \dfrac{m}{n}`, :math:`m, n \in \mathbb{Z}^*`, 有
 
    .. math::
+      \lambda = \theta(1)
+      & = \theta \bigg( \underbrace{\dfrac{1}{n} + \cdots + \dfrac{1}{n}}_{n ~ \text{个}} \bigg)
+        = n \theta \left( \dfrac{1}{n} \right), \\
       \theta(r)
       & = \theta \bigg( \underbrace{\dfrac{1}{n} + \cdots + \dfrac{1}{n}}_{m ~ \text{个}} \bigg)
-        = m \theta \left( \dfrac{1}{n} \right), \\
-      \lambda = \theta(1)
-      & = \bigg( \underbrace{\dfrac{1}{n} + \cdots + \dfrac{1}{n}}_{n ~ \text{个}} \bigg)
-        = n \theta \left( \dfrac{1}{n} \right),
+        = m \theta \left( \dfrac{1}{n} \right),
 
    从而 :math:`\theta(r) = \dfrac{m}{n} \lambda = r \lambda`. 对于实数 :math:`x`, 由于有理数集在实数集中稠密,
-   所以存在有理数列 :math:`\{ r_n \}`, 使得 :math:`r_n \to x ~ (n \to \infty)`, 从而由 :math:`\theta` 的连续性
-   (可由 :math:`\varphi` 的连续性推得) 知
+   所以存在有理数列 :math:`\{ r_n \}`, 使得 :math:`r_n \to x ~ (n \to \infty)`, 从而由 :math:`\theta` 的连续性知
 
    .. math::
       \theta(x) = \theta \left( \lim_{n \to \infty} r_n \right)
       = \lim_{n \to \infty} \theta(r_n) = \lim_{n \to \infty} r_n \lambda = x \lambda.
 
-   于是 :math:`\varphi(x) = e^{i \theta(x)} = e^{i \lambda x}`.
+   于是 :math:`\varphi(x) = e^{i \theta(x)} = e^{i \lambda x}`, 其中 :math:`\lambda = \theta(1) \in \mathbb{R}`.
 
    .. note::
-      由 :math:`\varphi` 的连续性推导 :math:`\theta` 的连续性:
+      有两处"看似显然"的步骤其实不成立, 这正是本题的易错点. 其一, 由
+      :math:`e^{i \theta(x + y)} = e^{i \theta(x)} e^{i \theta(y)}` 只能推出
+      :math:`\theta(x + y) - \theta(x) - \theta(y) \in 2 \pi \mathbb{Z}`, 且其中整数一般还随 :math:`x, y`
+      变化, 推不出 :math:`\theta(x + y) = \theta(x) + \theta(y)`; 其二, 由
+      :math:`2 \big\lvert \sin \frac{\theta(h)}{2} \big\rvert \to 0` 只能推出 :math:`\theta(h)` 与
+      :math:`2 \pi \mathbb{Z}` 的距离趋于零 (甚至未必有极限, 更谈不上极限为 :math:`0`), 推不出
+      :math:`\theta(h) \to 0`. 根源在于辐角多值: 满足 :math:`\varphi(x) = e^{i \theta(x)}` 的
+      :math:`\theta` 不唯一, 任意取定的一个既未必可加, 也未必连续. 例如 :math:`\varphi \equiv 1`
+      满足全部题设, 而取
 
       .. math::
-         \lvert \varphi(x + h) - \varphi(x) \rvert
-         & = \lvert \varphi(x) \varphi(h) - \varphi(x) \rvert = \lvert \varphi(x) \rvert \lvert \varphi(h) - 1 \rvert \\
-         & = \rvert \lvert \varphi(h) - 1 \rvert = \lvert e^{i \theta(h)} - 1 \rvert
-           = \lvert \cos \theta(h) + i \sin \theta(h) - 1 \rvert \\
-         & = \sqrt{(\cos \theta(h) - 1)^2 + \sin^2 \theta(h)} = \sqrt{2 - 2 \cos \theta(h)} \\
-         & = 2 \left\lvert \sin \dfrac{\theta(h)}{2} \right\rvert.
+         \theta(x) = \begin{cases} 0, & x \leqslant 0, \\ 2 \pi, & x > 0, \end{cases}
 
-      于是由 :math:`\displaystyle \lim_{h \to 0} \lvert \varphi(x + h) - \varphi(x) \rvert = 0`,
-      知 :math:`\displaystyle \lim_{h \to 0} \sin \dfrac{\theta(h)}{2} = 0`, 从而有
+      则处处 :math:`\varphi(x) = e^{i \theta(x)}`, 但 :math:`\theta(1 + 1) = 2 \pi \neq 4 \pi
+      = \theta(1) + \theta(1)`, 且 :math:`\theta` 在 :math:`0` 处不连续. 因此必须像正文那样规范地构造辐角.
+      另一个常见的做法是完全绕开辐角: 令 :math:`F(x) = \displaystyle \int_0^x \varphi(t) ~ \mathrm{d} t`,
+      由 :math:`\varphi(x + s) = \varphi(x) \varphi(s)` 知 :math:`F(x + h) - F(x) = \varphi(x) F(h)`;
+      取 :math:`h_0` 使 :math:`F(h_0) \neq 0` (否则由连续函数的变上限积分之可导性知
+      :math:`\varphi = F' \equiv 0`, 矛盾), 得
 
       .. math::
-         \lim_{h \to 0} (\theta(x + h) - \theta(x)) = \lim_{h \to 0} \theta(h) = 0,
+         \varphi(x) = \frac{F(x + h_0) - F(x)}{F(h_0)}
 
-      即 :math:`\theta` 是连续的.
+      是 :math:`C^1` 函数, 且 :math:`\varphi'(x) = c \, \varphi(x)`, 其中常数
+      :math:`c = \dfrac{\varphi(h_0) - 1}{F(h_0)}`; 由 :math:`\varphi(0) = 1` 解出
+      :math:`\varphi(x) = e^{cx}`, 再由 :math:`\lvert \varphi(x) \rvert = e^{\operatorname{Re} c \cdot x}
+      = 1` 对一切 :math:`x` 成立知 :math:`\operatorname{Re} c = 0`, 记 :math:`c = i \lambda`, 同样得到
+      :math:`\varphi(x) = e^{i \lambda x}`.
 
 .. _ex-4-30:
 
@@ -505,11 +565,174 @@
 
 .. proof:solution::
 
-   由于 :math:`\displaystyle \lim_{n \to \infty} \alpha_n = 0`, 即 :math:`\displaystyle \lim_{n \to \infty} x - \alpha_n = x`,
-   若函数 :math:`f(x)` 在点 :math:`x` 处连续, 则必有 :math:`\displaystyle \lim_{n \to \infty} f(x - \alpha_n) = f(x)`.
-   于是, 需要构造一个不连续点集有正测度的有界可测函数.
+   第一步, 选取参数与子列. 对每个 :math:`k \in \mathbb{N}`, 令 :math:`\varepsilon_k = 2^{-k-2}`,
+   :math:`p_k = \varepsilon_k` 以及 :math:`M_k = (k+2) 2^{k+2}`, 那么 :math:`p_k M_k = k+2`, 并且由
+   :math:`1 - t < e^{-t} ~ (t > 0)` 以及 :math:`e > 2` 知
 
-   未完....
+   .. math::
+      (1 - p_k)^{M_k} < e^{-p_k M_k} = e^{-(k+2)} < 2^{-(k+2)} = \varepsilon_k.
+
+   由于 :math:`\alpha_n > 0` 且 :math:`\alpha_n \to 0`, 可以递推地选出正整数
+
+   .. math::
+      k < n_{k,1} < n_{k,2} < \cdots < n_{k,M_k}
+
+   使得
+
+   .. math::
+      \varepsilon_k > \alpha_{n_{k,1}} > \alpha_{n_{k,2}} > \cdots > \alpha_{n_{k,M_k}} > 0.
+
+   事实上, 先取 :math:`n_{k,1} > k` 使 :math:`\alpha_{n_{k,1}} < \varepsilon_k`, 再依次取
+   :math:`n_{k, j+1} > n_{k, j}` 使 :math:`\alpha_{n_{k, j+1}} < \alpha_{n_{k, j}}` 即可.
+   记这 :math:`M_k` 个数的最小间距为
+
+   .. math::
+      d_k = \min_{1 \leqslant j < l \leqslant M_k} \left( \alpha_{n_{k,j}} - \alpha_{n_{k,l}} \right) > 0,
+
+   并取正整数 :math:`N_k` 使得 :math:`\dfrac{1}{N_k} < d_k`.
+
+   第二步, 用取平均的办法构造 :math:`E_k`. 将 :math:`[0, 1)` 均分为 :math:`N_k` 个半开小区间
+
+   .. math::
+      I_{k, r} = \left[ \frac{r-1}{N_k},\ \frac{r}{N_k} \right), \quad r = 1, 2, \cdots, N_k,
+
+   考虑指标集 :math:`\{ 1, 2, \cdots, N_k \}` 的全部子集 :math:`\Lambda`, 赋予权重
+
+   .. math::
+      \mathbb{P} (\Lambda) = p_k^{\lvert \Lambda \rvert} (1 - p_k)^{N_k - \lvert \Lambda \rvert},
+
+   即每个指标 :math:`r` 以概率 :math:`p_k` 独立地选入 :math:`\Lambda`
+   (显然 :math:`\sum\limits_{\Lambda} \mathbb{P} (\Lambda) = 1`). 对 :math:`\Lambda` 上的函数
+   :math:`g`, 记其加权平均为 :math:`\mathbb{E} [g] = \sum\limits_{\Lambda} \mathbb{P} (\Lambda) g (\Lambda)`.
+   对每个 :math:`\Lambda`, 令
+
+   .. math::
+      E_k (\Lambda) = \bigcup_{r \in \Lambda} I_{k, r} \subset [0, 1), \qquad
+      U_k (\Lambda) = \left[ 0,\ 1 - \alpha_{n_{k,1}} \right) \cap \bigcup_{j=1}^{M_k} \left( E_k (\Lambda) - \alpha_{n_{k,j}} \right),
+
+   其中 :math:`E - \alpha := \{ x : x + \alpha \in E \}`, 即 :math:`x \in U_k (\Lambda)` 当且仅当
+   :math:`x \in \left[ 0,\ 1 - \alpha_{n_{k,1}} \right)` 且存在 :math:`j` 使得
+   :math:`x + \alpha_{n_{k,j}} \in E_k (\Lambda)`.
+
+   先计算 :math:`m \left( E_k (\Lambda) \right)` 的加权平均. 任取 :math:`x \in [0, 1)`, 它恰属于唯一的小区间
+   :math:`I_{k, r(x)}`, 故 :math:`\mathbb{P} \left( x \in E_k (\Lambda) \right)
+   = \mathbb{P} \left( r(x) \in \Lambda \right) = p_k`, 由有限和与积分的可交换性, 得
+
+   .. math::
+      \mathbb{E} \left[ m \left( E_k (\Lambda) \right) \right]
+      = \int_0^1 \mathbb{P} \left( x \in E_k (\Lambda) \right) \mathrm{d} x = p_k = \varepsilon_k.
+
+   再计算 :math:`\left[ 0,\ 1 - \alpha_{n_{k,1}} \right)` 中未被 :math:`U_k (\Lambda)` 覆盖部分的测度的加权平均.
+   任取 :math:`x \in \left[ 0,\ 1 - \alpha_{n_{k,1}} \right)`, 则 :math:`M_k` 个点
+   :math:`x + \alpha_{n_{k,1}}, \cdots, x + \alpha_{n_{k,M_k}}` 都落在 :math:`(0, 1)` 内, 并且对
+   :math:`1 \leqslant j < l \leqslant M_k` 有
+
+   .. math::
+      \left( x + \alpha_{n_{k,j}} \right) - \left( x + \alpha_{n_{k,l}} \right)
+      = \alpha_{n_{k,j}} - \alpha_{n_{k,l}} \geqslant d_k > \frac{1}{N_k},
+
+   而每个小区间的长度仅为 :math:`\dfrac{1}{N_k}`, 故这 :math:`M_k` 个点两两属于互不相同的小区间, 设为
+   :math:`I_{k, r_1}, \cdots, I_{k, r_{M_k}}`. 于是由选取的独立性,
+
+   .. math::
+      \mathbb{P} \left( x \notin U_k (\Lambda) \right)
+      = \mathbb{P} \left( r_1, \cdots, r_{M_k} \notin \Lambda \right)
+      = (1 - p_k)^{M_k} < \varepsilon_k,
+
+   同样交换有限和与积分, 得
+
+   .. math::
+      \mathbb{E} \left[ m \left( \left[ 0,\ 1 - \alpha_{n_{k,1}} \right) \setminus U_k (\Lambda) \right) \right]
+      = \int_0^{1 - \alpha_{n_{k,1}}} \mathbb{P} \left( x \notin U_k (\Lambda) \right) \mathrm{d} x
+      < \varepsilon_k.
+
+   两式相加, 得
+
+   .. math::
+      \mathbb{E} \left[ m \left( E_k (\Lambda) \right)
+      + m \left( \left[ 0,\ 1 - \alpha_{n_{k,1}} \right) \setminus U_k (\Lambda) \right) \right] < 2 \varepsilon_k,
+
+   由于加权平均严格小于 :math:`2 \varepsilon_k`, 所以至少存在一个具体的子集 :math:`\Lambda_k`, 使得
+
+   .. math::
+      m \left( E_k (\Lambda_k) \right)
+      + m \left( \left[ 0,\ 1 - \alpha_{n_{k,1}} \right) \setminus U_k (\Lambda_k) \right) < 2 \varepsilon_k.
+
+   以下简记 :math:`E_k = E_k (\Lambda_k)`, :math:`U_k = U_k (\Lambda_k)`, 则有
+
+   .. math::
+      m (E_k) < 2 \varepsilon_k = 2^{-k-1}, \qquad
+      m \left( [0, 1] \setminus U_k \right) < \alpha_{n_{k,1}} + 2 \varepsilon_k < 3 \varepsilon_k = 3 \cdot 2^{-k-2}.
+
+   第三步, 定义 :math:`f` 并验证. 令
+
+   .. math::
+      E = \bigcup_{k=1}^{\infty} E_k \subset [0, 1), \qquad f = \chi_E,
+
+   :math:`f` 在 :math:`[0, 1]` 之外可任意延拓 (比如取 :math:`0`), 这不影响下面的论证, 因为论证中用到的平移点
+   都落在 :math:`(0, 1)` 内. 显然 :math:`f` 是 :math:`[0, 1]` 上取值于 :math:`\{ 0, 1 \}` 的有界可测函数.
+   一方面,
+
+   .. math::
+      m (E) \leqslant \sum_{k=1}^{\infty} m (E_k) < \sum_{k=1}^{\infty} 2^{-k-1} = \frac{1}{2},
+
+   故 :math:`m \left( [0, 1] \setminus E \right) > \dfrac{1}{2}`. 另一方面,
+
+   .. math::
+      \sum_{k=1}^{\infty} m \left( [0, 1] \setminus U_k \right)
+      < \sum_{k=1}^{\infty} 3 \cdot 2^{-k-2} = \frac{3}{4} < \infty,
+
+   记 :math:`F = \bigcap\limits_{K=1}^{\infty} \bigcup\limits_{k=K}^{\infty} \left( [0, 1] \setminus U_k \right)`,
+   则对任意 :math:`K \in \mathbb{N}` 都有
+
+   .. math::
+      m (F) \leqslant m \left( \bigcup_{k=K}^{\infty} \left( [0, 1] \setminus U_k \right) \right)
+      \leqslant \sum_{k=K}^{\infty} m \left( [0, 1] \setminus U_k \right) \to 0 \quad (K \to \infty),
+
+   故 :math:`m (F) = 0`. 令 :math:`A = \left( [0, 1] \setminus E \right) \setminus F`, 那么
+
+   .. math::
+      m (A) \geqslant m \left( [0, 1] \setminus E \right) - m (F) > \frac{1}{2} > 0.
+
+   对任意 :math:`x \in A`: 一方面 :math:`x \notin E`, 故 :math:`f (x) = 0`; 另一方面, :math:`x \notin F`
+   意味着存在 :math:`K (x) \in \mathbb{N}`, 使得对每个 :math:`k \geqslant K (x)` 都有 :math:`x \in U_k`,
+   从而存在 :math:`j_k \in \{ 1, \cdots, M_k \}` 使得
+
+   .. math::
+      x + \alpha_{n_{k, j_k}} \in E_k \subset E,
+
+   即 :math:`f \left( x + \alpha_{n_{k, j_k}} \right) = 1`. 注意 :math:`n_{k, j_k} \geqslant n_{k,1} > k`,
+   故当 :math:`k \to \infty` 时 :math:`n_{k, j_k} \to \infty`, 即对任意大的指标 :math:`n` 都有
+   :math:`f \left( x + \alpha_n \right) = 1`, 于是
+
+   .. math::
+      \varlimsup_{n \to \infty} f \left( x + \alpha_n \right) = 1 \neq 0 = f (x),
+
+   所以 :math:`f_n (x) = f \left( x + \alpha_n \right)` 不收敛于 :math:`f (x)`. 由
+   :math:`m (A) > \dfrac{1}{2} > 0` 知序列 :math:`f_n` 不几乎处处收敛于 :math:`f`.
+
+   .. note::
+      由于 :math:`f` 在 :math:`\mathbb{R}` 上有界可测 (以 :math:`0` 延拓), 由
+      :ref:`本章第 21 题 <ex-4-21>` 的结论知
+      :math:`\displaystyle \int_{\mathbb{R}} \lvert f (x + \alpha_n) - f (x) \rvert ~ \mathrm{d} m \to 0`,
+      从而对任意 :math:`\varepsilon > 0` 有
+      :math:`m \left( \lvert f_n - f \rvert \geqslant \varepsilon \right) \leqslant
+      \dfrac{1}{\varepsilon} \int_{\mathbb{R}} \lvert f (x + \alpha_n) - f (x) \rvert ~ \mathrm{d} m \to 0`,
+      即 :math:`f_n \to f` 依测度收敛. 由此可知在 :math:`[0, 1]` 上几乎处处有
+      :math:`\varliminf\limits_{n \to \infty} f_n = f = 0`: 事实上, 若
+      :math:`\varliminf\limits_{n \to \infty} f_n (x) \geqslant c > 0`, 则存在 :math:`N (x)` 使得
+      :math:`f_n (x) \geqslant \dfrac{c}{2}` 对所有 :math:`n \geqslant N (x)` 成立, 于是对每个
+      :math:`c > 0`,
+
+      .. math::
+         m \left( \left\{ x : \varliminf_{n \to \infty} f_n (x) \geqslant c \right\} \right)
+         \leqslant \varliminf_{n \to \infty} m \left( \lvert f_n - f \rvert \geqslant \dfrac{c}{2} \right) = 0,
+
+      取 :math:`c = \dfrac{1}{j}`, :math:`j \in \mathbb{N}`, 即知
+      :math:`\varliminf\limits_{n \to \infty} f_n = 0` 在 :math:`[0, 1]` 上几乎处处成立. 结合
+      :math:`A \ (m A > \dfrac{1}{2})` 上 :math:`\varlimsup\limits_{n \to \infty} f_n = 1` 可知,
+      在一个测度大于 :math:`\dfrac{1}{2}` 的集合上 :math:`f_n (x)` 的极限不存在
+      (:math:`\varliminf = 0`, :math:`\varlimsup = 1`), 这比题目要求的结论更强.
 
 .. _ex-4-41:
 

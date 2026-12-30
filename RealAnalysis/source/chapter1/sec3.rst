@@ -80,6 +80,17 @@
 
    综上所述, 有 :math:`f \left( \bigcap\limits_{k=1}^{\infty} E_k \right) = \bigcap\limits_{k=1}^{\infty} f(E_k)`.
 
+   .. note::
+      包含关系 :math:`\bigcap\limits_{k=1}^{\infty} f(E_k) \subset f \left( \bigcap\limits_{k=1}^{\infty} E_k \right)`
+      也可以直接引用 :ref:`第 18 题 <ex-1-18>` 得到: 对固定的
+      :math:`y \in \bigcap\limits_{k=1}^{\infty} f(E_k)`, 每个 :math:`F_k = f^{-1}(y) \cap E_k` 都是
+      :math:`[a, b]` 中的非空闭集 (:math:`f^{-1}(y)` 是闭集, 这由连续性立即得到: 若 :math:`x_j \to x_0`
+      且 :math:`f(x_j) = y`, 则 :math:`f(x_0) = y`), 且 :math:`F_1 \supset F_2 \supset \cdots`, 于是
+      :math:`\bigcap\limits_{k=1}^{\infty} F_k = f^{-1}(y) \cap \left( \bigcap\limits_{k=1}^{\infty} E_k \right) \neq \emptyset`,
+      即存在 :math:`x \in \bigcap\limits_{k=1}^{\infty} E_k` 使 :math:`f(x) = y`.
+      同时也应注意, 第 18 题的结论离不开“含于有限区间”这一条件: 渐缩的非空闭集列的交可能为空,
+      例如 :math:`F_k = [k, +\infty)`.
+
 .. _ex-1-20:
 
 20. 设 :math:`f(x)` 是定义在 :math:`[0, 1]` 上的有限函数, 已知它在每个无理点连续. 问它在无理点集上是否有界,
