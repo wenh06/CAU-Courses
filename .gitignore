@@ -195,7 +195,9 @@ webpages/data/*
 *ipynb
 !misc/*.ipynb
 
-!RealAnalysis/source/_static/final_exams/*.pdf
+# RealAnalysis final_exams PDFs are now build artifacts compiled from
+# MathExams-Release sources on sphinx build (see scripts/build_exams.py),
+# so they stay gitignored like all other *.pdf.
 !Calculus/source/_static/final_exams/*.pdf
 !MathematicalAnalysis/source/_static/exams/*.pdf
 

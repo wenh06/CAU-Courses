@@ -3,7 +3,11 @@
 # For the full list of built-in configuration values, see the documentation:
 # https://www.sphinx-doc.org/en/master/usage/configuration.html
 
+import os
 import re
+import shutil
+import sys
+from pathlib import Path
 from typing import Any, Dict
 
 import pydata_sphinx_theme  # noqa: F401
@@ -271,9 +275,62 @@ def html_page_context(
 html_js_files = ["js/proof.js"]
 
 
+# -- Options for final exam PDFs ---------------------------------------------
+# 期末试卷 PDF 为构建产物: 从 LaTeX 源码仓库 (MathExams-Release) 编译, 不入 git.
+# cau-exam 的 answer 开关生成 纯试卷(paper) / 带解答(solution) 两个变体, 编译结果
+# 带内容哈希缓存 (cache_dir 在 RealAnalysis/data/ 下, 已被 gitignore). 参见
+# scripts/build_exams.py. 新增考试: MathExams-Release 加 tex 后, 在 exams 里加一项.
+
+math_exams_source_dir = os.environ.get("MATH_EXAMS_DIR", "/home/wenh06/Jupyter/wenhao/overleaf/MathExams-Release")
+
+exam_builds = {
+    "source_dir": math_exams_source_dir,
+    "out_dir": "_static/final_exams",  # 相对 source/ 目录
+    "cache_dir": "../data/exams_build",  # 相对 source/ 目录
+    # tex 相对路径 -> {变体: 输出文件名}; 输出名与 rst 中 pdfembed 引用保持一致
+    "exams": {
+        "content/实变函数/2023-秋-期末.tex": {
+            "paper": "实变函数2023-2024学年秋季学期（文豪-CAU-数学21).pdf",
+        },
+        "content/实变函数/2024-秋-期末.tex": {
+            "paper": "实变函数2024-2025学年秋季学期（文豪-CAU-数学22）试卷.pdf",
+            "solution": "实变函数2024-2025学年秋季学期（文豪-CAU-数学22）试卷解答.pdf",
+        },
+        "content/实变函数/2025-秋-期末.tex": {
+            "paper": "实变函数2025-2026学年秋季学期试卷.pdf",
+            "solution": "实变函数2025-2026学年秋季学期试卷解答.pdf",
+        },
+        "content/实变函数/2026-秋-期末.tex": {
+            "paper": "实变函数2026-2027学年秋季学期试卷.pdf",
+            "solution": "实变函数2026-2027学年秋季学期试卷解答.pdf",
+        },
+    },
+}
+
+
+def build_final_exams(app):
+    """Compile exam PDFs from MathExams-Release sources (runs on builder-inited)."""
+    source_dir = Path(exam_builds["source_dir"])
+    if not source_dir.is_dir() or shutil.which("xelatex") is None:
+        print(f"[exam] skipped: MathExams-Release or xelatex not available ({source_dir})")
+        return
+
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent / "scripts"))
+    from build_exams import build_exams
+
+    source_root = Path(__file__).resolve().parent
+    build_exams(
+        source_dir=exam_builds["source_dir"],
+        out_dir=str(source_root / exam_builds["out_dir"]),
+        cache_dir=str(source_root / exam_builds["cache_dir"]),
+        exams=exam_builds["exams"],
+    )
+
+
 def setup(app):
     app.add_css_file("css/custom.css")
     app.add_css_file("css/proof.css")
     app.add_role("pdfembed", pdfembed_role)
     app.add_js_file("js/render_pdf.js", **{"type": "module"})
     app.connect("html-page-context", html_page_context)
+    app.connect("builder-inited", build_final_exams)
